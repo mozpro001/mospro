@@ -111,6 +111,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 let myNumber = null;
+let presenceInterval = null;
 
 // 1. Check Password
 window.checkPass = function() {
@@ -139,11 +140,39 @@ window.login = async function(num) {
   }
 };
 
-// 3. Start Chatting
+// 3. Start Chatting & Presence
 function startChat() {
-  document.getElementById('statusText').textContent = 'online';
-  document.getElementById('status').classList.add('online');
+  // --- Start Presence System ---
+  const presCol = collection(db, 'presence');
+  const beat = () => addDoc(presCol, { number: myNumber, ts: Date.now() }).catch(()=>{});
+  
+  beat(); // Send first heartbeat immediately
+  presenceInterval = setInterval(beat, 5000); // Send heartbeat every 5 seconds
 
+  // Listen to the presence of the other person
+  onSnapshot(presCol, (snap) => {
+    const now = Date.now();
+    let otherOnline = false;
+    snap.forEach(d => {
+      const x = d.data();
+      // If the other person's heartbeat is less than 15 seconds old, they are online
+      if (x.number !== myNumber && (now - x.ts) < 15000) otherOnline = true;
+    });
+    
+    const statusEl = document.getElementById('statusText');
+    const statusDot = document.getElementById('status');
+    
+    if (otherOnline) {
+      statusEl.textContent = 'online';
+      statusDot.classList.add('online');
+    } else {
+      statusEl.textContent = 'offline';
+      statusDot.classList.remove('online');
+    }
+  });
+  // --- End Presence System ---
+
+  // Listen to messages
   const q = query(collection(db, 'messages'), orderBy('time'));
   onSnapshot(q, (snap) => {
     const box = document.getElementById('messages');
