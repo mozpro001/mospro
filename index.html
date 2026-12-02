@@ -3,88 +3,286 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>PROSES Chat</title>
+<title>PROSES</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#111;color:#eee;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-#lockScreen{display:flex;flex-direction:column;justify-content:center;align-items:center;height:100dvh;padding:20px;gap:14px}
-#lockScreen h1{font-size:24px;color:#ff6b9d;letter-spacing:1px}
-#lockScreen input{padding:14px;border-radius:10px;border:1px solid #333;background:#222;color:#eee;width:260px;font-size:16px;text-align:center}
-#lockScreen button{padding:14px 24px;border-radius:10px;border:none;background:#ff6b9d;color:#fff;font-size:16px;font-weight:600;cursor:pointer;width:260px}
-#login{display:none;flex-direction:column;justify-content:center;align-items:center;height:100dvh;padding:20px;gap:14px}
-#login h1{font-size:24px;color:#ff6b9d;letter-spacing:1px}
-#login p{font-size:14px;color:#888;text-align:center;margin-bottom:10px}
-.num-btn{padding:15px;border-radius:10px;border:none;background:#222;color:#fff;font-size:16px;font-weight:bold;cursor:pointer;width:260px;border:1px solid #444;transition:0.2s}
-.num-btn:hover{background:#ff6b9d;border-color:#ff6b9d}
-#chat{display:none;flex-direction:column;height:100dvh}
-#header{background:#1c1c1c;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333;flex-shrink:0}
-#header h2{font-size:16px;color:#ff6b9d}
-#status{font-size:12px;color:#888;display:flex;align-items:center;gap:6px}
-#status .dot{width:8px;height:8px;border-radius:50%;background:#666}
-#status.online .dot{background:#4caf50;box-shadow:0 0 6px #4caf50}
-#messages{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:78%;padding:10px 12px;border-radius:14px;font-size:15px;word-wrap:break-word;position:relative;line-height:1.35;display:flex;flex-direction:column}
-.msg.mine{background:#ff6b9d;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-.msg.theirs{background:#2a2a2a;color:#eee;align-self:flex-start;border-bottom-left-radius:4px}
-.msg img{max-width:100%;border-radius:8px;margin-top:5px;display:block;cursor:pointer;max-height:250px;object-fit:cover}
-.msg .time{font-size:10px;opacity:.65;margin-top:4px;display:block;text-align:right}
-.msg .file-link{background:#333;padding:10px;border-radius:8px;margin-top:5px;display:block;color:#ff6b9d;text-decoration:none;font-weight:bold;word-break:break-all}
-.del-btn{background:#ff4444;color:#fff;border:none;border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;margin-top:6px;align-self:flex-end;display:flex;align-items:center;gap:4px}
-#inputBar{display:flex;gap:8px;padding:10px;background:#1c1c1c;border-top:1px solid #333;flex-shrink:0;align-items:center}
-#inputBar input[type="text"]{flex:1;padding:13px 16px;border-radius:22px;border:none;background:#222;color:#eee;font-size:15px;outline:none}
-.icon-btn{background:#333;color:#fff;border:none;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-#sendBtn{padding:0 15px;border-radius:22px;border:none;background:#ff6b9d;color:#fff;font-weight:600;cursor:pointer;font-size:15px;height:42px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:'Plus Jakarta Sans',sans-serif}
+body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+
+/* Screens */
+.screen{display:none;flex-direction:column;height:100dvh;width:100%;background:#08080a}
+.active{display:flex}
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+@keyframes slideUp{to{transform:translateY(0)}}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+
+/* Lock Screen */
+#lockScreen{justify-content:center;align-items:center;padding:24px;background:radial-gradient(circle at top right, #1f0b15, #08080a)}
+.heart-icon{font-size:60px;margin-bottom:20px;animation:float 3s ease-in-out infinite}
+#lockScreen h1{font-size:34px;font-weight:700;background:-webkit-linear-gradient(45deg, #ff6b9d, #ff8e53);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;letter-spacing:-1px}
+#lockScreen p{font-size:14px;color:#888;margin-bottom:40px;font-weight:500}
+#lockScreen input{padding:18px;border-radius:20px;border:1px solid #333;background:rgba(255,255,255,0.03);color:#fff;width:100%;max-width:300px;font-size:16px;text-align:center;outline:none;margin-bottom:16px;transition:0.3s}
+#lockScreen input:focus{border-color:#ff6b9d;background:rgba(255,255,255,0.05)}
+#lockScreen button{padding:18px;border-radius:20px;border:none;background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff;font-size:16px;font-weight:700;cursor:pointer;width:100%;max-width:300px;box-shadow:0 10px 25px rgba(255,107,157,0.3)}
+#lockScreen button:active{transform:scale(0.98)}
+
+/* Setup Screen */
+#setupScreen{justify-content:center;align-items:center;padding:24px;background:radial-gradient(circle at bottom left, #1f0b15, #08080a)}
+#setupScreen h1{font-size:28px;font-weight:700;margin-bottom:8px}
+#setupScreen p{font-size:14px;color:#888;margin-bottom:32px}
+.setup-options{width:100%;max-width:300px;display:flex;flex-direction:column;gap:12px}
+.num-btn{padding:18px;border-radius:18px;border:1px solid #222;background:rgba(255,255,255,0.03);color:#fff;font-size:16px;font-weight:600;cursor:pointer;transition:0.2s;display:flex;justify-content:space-between;align-items:center}
+.num-btn:hover{border-color:#ff6b9d;background:rgba(255,107,157,0.1)}
+#nameEntry{display:none;flex-direction:column;width:100%;max-width:300px;gap:12px;animation:fadeIn 0.4s ease}
+#nameEntry input{padding:18px;border-radius:18px;border:1px solid #222;background:rgba(255,255,255,0.03);color:#fff;font-size:16px;outline:none}
+#nameEntry input:focus{border-color:#ff6b9d}
+#nameEntry button{padding:18px;border-radius:18px;border:none;background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+
+/* Chat List */
+#chatListScreen{background:#08080a}
+#listHeader{padding:30px 24px 20px;display:flex;justify-content:space-between;align-items:center}
+#listHeader h2{font-size:32px;font-weight:700;letter-spacing:-1px}
+.icon-btn-header{background:rgba(255,255,255,0.05);border:1px solid #222;color:#fff;width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;justify-content:center;align-items:center}
+.contact-list{padding:0 16px}
+.contact-card{display:flex;align-items:center;padding:20px;border-radius:24px;cursor:pointer;background:rgba(255,255,255,0.02);border:1px solid #1a1a1a;margin-bottom:12px;transition:0.2s}
+.contact-card:active{transform:scale(0.98);background:rgba(255,255,255,0.05)}
+.contact-avatar{width:65px;height:65px;border-radius:50%;background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff;display:flex;justify-content:center;align-items:center;font-size:26px;font-weight:700;margin-right:16px;box-shadow:0 8px 20px rgba(255,107,157,0.2)}
+.contact-info{flex:1}
+.contact-info h3{font-size:18px;font-weight:700;margin-bottom:6px}
+.contact-info p{font-size:14px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.draft-label{color:#ff4444;font-weight:700;margin-right:5px}
+
+/* Settings */
+#settingsScreen{background:#08080a;padding:24px;overflow-y:auto}
+#settingsHeader{display:flex;align-items:center;margin-bottom:32px}
+#settingsHeader button{background:rgba(255,255,255,0.05);border:none;color:#fff;width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer;margin-right:16px;display:flex;justify-content:center;align-items:center}
+#settingsHeader h2{font-size:22px;font-weight:700}
+.settings-profile{display:flex;flex-direction:column;align-items:center;margin-bottom:32px}
+.settings-avatar{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg, #ff6b9d, #ff8e53);display:flex;justify-content:center;align-items:center;font-size:40px;font-weight:700;margin-bottom:16px;box-shadow:0 10px 30px rgba(255,107,157,0.3)}
+.settings-profile h3{font-size:22px;font-weight:700;margin-bottom:4px}
+.settings-profile p{font-size:14px;color:#888}
+.setting-group{background:rgba(255,255,255,0.02);border-radius:24px;padding:8px 20px;margin-bottom:24px;border:1px solid #1a1a1a}
+.setting-item{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid #1a1a1a}
+.setting-item:last-child{border-bottom:none}
+.setting-item label{font-size:15px;color:#aaa;font-weight:500}
+.setting-item input, .setting-item select{background:#111;border:1px solid #333;color:#fff;font-size:15px;text-align:right;outline:none;padding:10px 14px;border-radius:12px;width:160px;font-weight:500}
+.danger-btn{width:100%;padding:18px;border-radius:18px;border:none;background:rgba(255,68,68,0.1);color:#ff4444;font-size:16px;font-weight:700;cursor:pointer}
+.save-btn{width:100%;padding:18px;border-radius:18px;border:none;background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:16px;box-shadow:0 10px 20px rgba(255,107,157,0.2)}
+
+/* Chat Room */
+#chatScreen{background:#08080a}
+#header{background:rgba(8,8,10,0.8);backdrop-filter:blur(20px);padding:16px 20px;display:flex;align-items:center;border-bottom:1px solid #1a1a1a;position:sticky;top:0;z-index:10}
+#header .back-btn{background:rgba(255,255,255,0.05);border:none;color:#fff;width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer;margin-right:12px;display:flex;justify-content:center;align-items:center}
+#header .header-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg, #ff6b9d, #ff8e53);display:flex;justify-content:center;align-items:center;font-weight:700;margin-right:12px;font-size:18px}
+#header .header-info{flex:1}
+#header h2{font-size:17px;font-weight:700;margin-bottom:2px}
+#status{font-size:12px;color:#888;display:flex;align-items:center;gap:6px;font-weight:500}
+#status .dot{width:6px;height:6px;border-radius:50%;background:#666}
+#status.online .dot{background:#4caf50;box-shadow:0 0 10px #4caf50}
+#status.online span{color:#4caf50}
+
+/* TABS */
+#tabsBar{display:flex;background:#08080a;border-bottom:1px solid #1a1a1a;padding:0 10px}
+.tab-btn{flex:1;padding:16px 0;background:none;border:none;color:#666;font-size:14px;font-weight:700;cursor:pointer;border-bottom:2px solid transparent;transition:0.2s}
+.tab-btn.active{color:#ff6b9d;border-bottom-color:#ff6b9d}
+
+#messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+.date-divider{text-align:center;font-size:12px;color:#666;margin:20px 0;background:rgba(255,255,255,0.05);padding:6px 16px;border-radius:20px;align-self:center;font-weight:600}
+.msg{max-width:80%;padding:14px 18px;border-radius:24px;font-size:15px;word-wrap:break-word;position:relative;line-height:1.5;display:flex;flex-direction:column;animation:popIn 0.2s ease-out}
+.msg.mine{background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff;align-self:flex-end;border-bottom-right-radius:6px;box-shadow:0 5px 15px rgba(255,107,157,0.2)}
+.msg.theirs{background:#1a1a1c;color:#fff;align-self:flex-start;border-bottom-left-radius:6px;border:1px solid #222}
+.msg img{max-width:100%;border-radius:16px;margin-top:8px;cursor:pointer;max-height:300px;object-fit:cover}
+.msg .time{font-size:11px;opacity:.8;margin-top:6px;float:right;display:flex;align-items:center;gap:4px;font-weight:600}
+.msg .file-link{background:rgba(0,0,0,0.2);padding:12px;border-radius:14px;margin-top:8px;color:#fff;text-decoration:none;font-weight:600;display:flex;align-items:center;gap:8px}
+.del-btn{background:none;border:none;color:rgba(255,255,255,0.6);font-size:12px;cursor:pointer;margin-top:8px;align-self:flex-end;text-decoration:underline;padding:0;font-weight:600}
+.tick{font-size:14px;color:rgba(255,255,255,0.9);margin-left:4px}
+
+/* Quick Emojis */
+#quickEmojis{display:flex;gap:10px;padding:10px 20px;overflow-x:auto;background:#08080a}
+.emoji-btn{background:rgba(255,255,255,0.05);border:1px solid #222;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer;flex-shrink:0;display:flex;justify-content:center;align-items:center}
+.emoji-btn:active{transform:scale(0.9)}
+
+/* Draft Tab View */
+#draftsView{display:none;flex:1;padding:20px;flex-direction:column;gap:15px;background:#08080a;overflow-y:auto}
+.draft-card{background:rgba(255,255,255,0.02);padding:20px;border-radius:24px;border:1px solid #1a1a1a}
+.draft-card h4{color:#ff6b9d;font-size:12px;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.draft-card p{font-size:15px;color:#fff;margin-bottom:20px;line-height:1.5}
+.draft-actions{display:flex;gap:10px}
+.draft-actions button{padding:12px 20px;border-radius:14px;border:none;font-weight:700;cursor:pointer;font-size:14px}
+.btn-resume{background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff}
+.btn-discard{background:rgba(255,68,68,0.1);color:#ff4444}
+
+#inputBar{display:flex;gap:10px;padding:16px 20px;background:rgba(8,8,10,0.8);backdrop-filter:blur(20px);border-top:1px solid #1a1a1a;align-items:center;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+#inputBar input[type="text"]{flex:1;padding:16px 20px;border-radius:28px;border:1px solid #222;background:rgba(255,255,255,0.05);color:#fff;font-size:15px;outline:none;transition:0.2s}
+#inputBar input[type="text"]:focus{border-color:#ff6b9d;background:rgba(255,255,255,0.08)}
+.icon-btn{background:rgba(255,255,255,0.05);color:#fff;border:1px solid #222;border-radius:50%;width:50px;height:50px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#sendBtn{padding:0 24px;border-radius:28px;border:none;background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff;font-weight:700;cursor:pointer;height:50px;font-size:15px;box-shadow:0 5px 15px rgba(255,107,157,0.2)}
 #fileInput,#cameraInput{display:none}
-.empty{text-align:center;color:#555;font-size:13px;margin-top:40px}
-#viewer{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:999;justify-content:center;align-items:center;flex-direction:column}
-#viewer img{max-width:100%;max-height:90%;object-fit:contain}
-#viewer button{position:absolute;top:20px;right:20px;background:#ff4444;color:#fff;border:none;padding:10px 15px;border-radius:20px;font-weight:bold;cursor:pointer}
+.empty{text-align:center;color:#666;margin-top:60px;font-size:15px;font-weight:600}
+
+/* Modals */
+#viewer{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:9999;justify-content:center;align-items:center;flex-direction:column;backdrop-filter:blur(10px)}
+#viewer img{max-width:100%;max-height:85%;object-fit:contain;border-radius:16px}
+#viewer button{position:absolute;top:24px;right:24px;background:rgba(255,255,255,0.1);color:#fff;border:none;padding:14px 24px;border-radius:30px;font-weight:700;cursor:pointer}
+#deleteModal{display:none;position:fixed;bottom:0;left:0;width:100%;background:#121214;border-radius:28px 28px 0 0;padding:24px;z-index:10000;flex-direction:column;gap:12px;transform:translateY(100%);animation:slideUp 0.3s forwards;border-top:1px solid #222}
+.modal-btn{width:100%;padding:20px;border-radius:18px;border:none;font-size:16px;font-weight:700;cursor:pointer;text-align:center}
+.modal-btn-red{background:rgba(255,68,68,0.1);color:#ff4444}
+.modal-btn-grey{background:#1a1a1c;color:#fff;border:1px solid #222}
+.modal-btn-cancel{background:none;color:#888;margin-top:8px}
+#modalOverlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999;backdrop-filter:blur(3px)}
+
+/* Settings Password Modal */
+#passModal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%, -50%);background:#121214;padding:24px;border-radius:24px;z-index:10001;width:90%;max-width:350px;flex-direction:column;gap:16px;border:1px solid #222;box-shadow:0 20px 40px rgba(0,0,0,0.8)}
+#passModal h3{text-align:center;font-size:18px;margin-bottom:10px}
+#passModal input{padding:16px;border-radius:14px;border:1px solid #333;background:#08080a;color:#fff;text-align:center;font-size:16px;outline:none}
+#passModal input:focus{border-color:#ff6b9d}
+#passModal .actions{display:flex;gap:10px}
+#passModal .actions button{flex:1;padding:14px;border-radius:12px;border:none;font-weight:700;cursor:pointer}
+#passModal .btn-ok{background:#ff6b9d;color:#fff}
+#passModal .btn-cancel{background:#1a1a1c;color:#fff}
+
+/* TOAST NOTIFICATION */
+#toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);background:#ff6b9d;color:#fff;padding:14px 24px;border-radius:30px;font-weight:700;font-size:14px;box-shadow:0 10px 25px rgba(255,107,157,0.4);z-index:99999;transition:0.3s;display:flex;align-items:center;gap:10px;opacity:0}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 </style>
 </head>
 <body>
 
-<div id="lockScreen">
-  <h1>🔒 PROSES</h1>
-  <p style="font-size:13px;color:#888">Enter Password</p>
-  <input type="password" id="passInput" placeholder="Password" onkeydown="if(event.key==='Enter')checkPass()">
+<!-- TOAST FOR NOTIFICATIONS -->
+<div id="toast">🔔 New Message!</div>
+
+<!-- 1. PASSWORD SCREEN -->
+<div id="lockScreen" class="screen active">
+  <div class="heart-icon">💖</div>
+  <h1>PROSES</h1>
+  <p>Your private space</p>
+  <input type="password" id="passInput" placeholder="Enter password" onkeydown="if(event.key==='Enter')checkPass()">
   <button onclick="checkPass()">Unlock</button>
-  <p id="passErr" style="color:#ff4444;font-size:13px;min-height:18px"></p>
+  <p id="passErr" style="color:#ff4444;font-size:13px;min-height:18px;margin-top:10px"></p>
 </div>
 
-<div id="login">
-  <h1>PROSES Chat</h1>
-  <p>Select your number to enter</p>
-  <button class="num-btn" onclick="login('0745466195')">0745466195</button>
-  <button class="num-btn" onclick="login('0747723339')">0747723339</button>
-</div>
-
-<div id="chat">
-  <div id="header">
-    <h2>💬 PROSES</h2>
-    <span id="status"><span class="dot"></span><span id="statusText">connecting...</span></span>
+<!-- 2. SETUP SCREEN -->
+<div id="setupScreen" class="screen">
+  <h1 id="setupTitle">Welcome</h1>
+  <p id="setupSubtitle">Select your number</p>
+  
+  <div id="numberSelection" class="setup-options">
+    <button class="num-btn" onclick="selectNumber('0745466195')"><span>0745466195</span><span style="color:#ff6b9d;">→</span></button>
+    <button class="num-btn" onclick="selectNumber('0747723339')"><span>0747723339</span><span style="color:#ff6b9d;">→</span></button>
   </div>
+
+  <div id="nameEntry">
+    <input type="text" id="nameInput" placeholder="What is your name?">
+    <button onclick="saveProfile()">Start Chatting</button>
+  </div>
+</div>
+
+<!-- 3. CHAT LIST -->
+<div id="chatListScreen" class="screen">
+  <div id="listHeader">
+    <h2>Chats</h2>
+    <button class="icon-btn-header" onclick="askSettingsPass()">⚙️</button>
+  </div>
+  <div id="contactsContainer" class="contact-list"></div>
+</div>
+
+<!-- 4. SETTINGS -->
+<div id="settingsScreen" class="screen">
+  <div id="settingsHeader">
+    <button onclick="closeSettings()">←</button>
+    <h2>Settings</h2>
+  </div>
+  <div class="settings-profile">
+    <div class="settings-avatar" id="settingsAvatar">A</div>
+    <h3 id="settingsProfileName">Name</h3>
+    <p id="settingsProfileNum">Number</p>
+  </div>
+  <div class="setting-group">
+    <div class="setting-item">
+      <label>Name</label>
+      <input type="text" id="settingsName" placeholder="Edit name">
+    </div>
+    <div class="setting-item">
+      <label>Number</label>
+      <select id="settingsNumber" onchange="changeNumber(this.value)">
+        <option value="0745466195">0745466195</option>
+        <option value="0747723339">0747723339</option>
+      </select>
+    </div>
+  </div>
+  <button class="save-btn" onclick="saveSettings()">Save Changes</button>
+  <button class="danger-btn" onclick="logout()">Log Out</button>
+</div>
+
+<!-- 5. CHAT ROOM -->
+<div id="chatScreen" class="screen">
+  <div id="header">
+    <button class="back-btn" onclick="goBack()">←</button>
+    <div class="header-avatar" id="headerAvatar">P</div>
+    <div class="header-info">
+      <h2 id="partnerName">Partner</h2>
+      <span id="status"><span class="dot"></span><span id="statusText">connecting...</span></span>
+    </div>
+  </div>
+
+  <div id="tabsBar">
+    <button class="tab-btn active" id="tab-all" onclick="switchTab('all')">All</button>
+    <button class="tab-btn" id="tab-sent" onclick="switchTab('sent')">Sent</button>
+    <button class="tab-btn" id="tab-received" onclick="switchTab('received')">Received</button>
+    <button class="tab-btn" id="tab-drafts" onclick="switchTab('drafts')">Drafts</button>
+  </div>
+
   <div id="messages"></div>
+  <div id="draftsView"></div>
+
+  <div id="quickEmojis">
+    <button class="emoji-btn" onclick="quickEmoji('❤️')">❤️</button>
+    <button class="emoji-btn" onclick="quickEmoji('😘')">😘</button>
+    <button class="emoji-btn" onclick="quickEmoji('🤗')">🤗</button>
+    <button class="emoji-btn" onclick="quickEmoji('🥰')">🥰</button>
+    <button class="emoji-btn" onclick="quickEmoji('🌹')">🌹</button>
+    <button class="emoji-btn" onclick="quickEmoji('💍')">💍</button>
+  </div>
+
   <div id="inputBar">
     <button class="icon-btn" onclick="document.getElementById('cameraInput').click()">📷</button>
     <input type="file" id="cameraInput" accept="image/*" capture="environment" onchange="uploadFile(event)">
-    
     <button class="icon-btn" onclick="document.getElementById('fileInput').click()">📎</button>
     <input type="file" id="fileInput" onchange="uploadFile(event)">
-    
-    <input type="text" id="msgInput" placeholder="Message..." onkeydown="if(event.key==='Enter')send()">
+    <input type="text" id="msgInput" placeholder="Message..." onkeydown="if(event.key==='Enter')send()" oninput="saveDraft()">
     <button id="sendBtn" onclick="send()">Send</button>
   </div>
 </div>
 
+<!-- MODALS -->
+<div id="modalOverlay" onclick="closeDeleteModal()"></div>
+<div id="deleteModal">
+  <button class="modal-btn modal-btn-red" onclick="confirmDelete('everyone')">Delete for Everyone</button>
+  <button class="modal-btn modal-btn-grey" onclick="confirmDelete('me')">Delete for Me</button>
+  <button class="modal-btn modal-btn-cancel" onclick="closeDeleteModal()">Cancel</button>
+</div>
 <div id="viewer" onclick="closeViewer()">
   <button>Close ✕</button>
   <img id="viewerImg" src="">
 </div>
 
+<!-- SETTINGS PASSWORD MODAL -->
+<div id="passModal">
+  <h3>🔒 Admin Access</h3>
+  <input type="password" id="settingsPass" placeholder="Enter password" onkeydown="if(event.key==='Enter')verifySettingsPass()">
+  <div class="actions">
+    <button class="btn-cancel" onclick="closePassModal()">Cancel</button>
+    <button class="btn-ok" onclick="verifySettingsPass()">Unlock</button>
+  </div>
+</div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { getFirestore, collection, addDoc, onSnapshot, orderBy, query, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getFirestore, collection, addDoc, onSnapshot, orderBy, query, deleteDoc, doc, setDoc, getDoc, updateDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCPB8aPrL2znA6tJhjs9IBc_edFw4WQq0k",
@@ -100,93 +298,380 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 let myNumber = null;
+let myName = null;
+let partnerNum = null;
+let msgToDelete = null;
+let allMessages = [];
+let currentTab = 'all';
+let lastMessageCount = 0;
+let isFirstLoad = true; // Prevents notification on first load
+
+// --- NOTIFICATION SYSTEM ---
+function playNotificationSound() {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    const audioCtx = new AudioContext();
+    const oscillator = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+    
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(800, audioCtx.currentTime); // Sweet ding sound
+    oscillator.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.1);
+    
+    gainNode.gain.setValueAtTime(0.5, audioCtx.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+    
+    oscillator.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    oscillator.start();
+    oscillator.stop(audioCtx.currentTime + 0.3);
+  } catch(e) { console.log("Audio blocked by browser"); }
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  
+  // Vibrate phone if supported
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200]); 
+  
+  playNotificationSound();
+  
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 4000);
+}
+
+// --- AUTO-LOGIN ---
+window.addEventListener('load', () => {
+  const isUnlocked = localStorage.getItem('proses_unlocked');
+  const savedNum = localStorage.getItem('myNumber');
+  const savedName = localStorage.getItem('myName_' + savedNum);
+
+  if (isUnlocked === 'true' && savedNum && savedName) {
+    myNumber = savedNum;
+    partnerNum = (myNumber === '0745466195') ? '0747723339' : '0745466195';
+    myName = savedName;
+    loginAndStart();
+    showScreen('chatListScreen');
+  }
+});
 
 window.checkPass = function() {
   const pass = document.getElementById('passInput').value.trim();
   if (pass === "mospro") {
-    document.getElementById('lockScreen').style.display = 'none';
-    document.getElementById('login').style.display = 'flex';
+    localStorage.setItem('proses_unlocked', 'true');
+    
+    const savedNum = localStorage.getItem('myNumber');
+    if (savedNum) {
+      myNumber = savedNum;
+      partnerNum = (myNumber === '0745466195') ? '0747723339' : '0745466195';
+      myName = localStorage.getItem('myName_' + myNumber);
+      if (myName) {
+        loginAndStart();
+        showScreen('chatListScreen');
+      } else {
+        document.getElementById('setupTitle').textContent = "Your Profile";
+        document.getElementById('setupSubtitle').textContent = "Enter your display name";
+        document.getElementById('numberSelection').style.display = 'none';
+        document.getElementById('nameEntry').style.display = 'flex';
+        showScreen('setupScreen');
+      }
+    } else {
+      showScreen('setupScreen');
+    }
   } else {
     document.getElementById('passErr').textContent = 'Wrong password';
   }
 };
 
-window.login = async function(num) {
-  document.getElementById('login').style.display = 'none';
-  document.getElementById('chat').style.display = 'flex';
-  document.getElementById('statusText').textContent = 'connecting...';
-  
+window.selectNumber = function(num) {
   myNumber = num;
-  
-  try {
-    await signInAnonymously(auth);
-    startChat();
-  } catch (e) {
-    alert("Error connecting: " + e.message);
+  partnerNum = (num === '0745466195') ? '0747723339' : '0745466195';
+  localStorage.setItem('myNumber', myNumber);
+  document.getElementById('setupTitle').textContent = "Your Profile";
+  document.getElementById('setupSubtitle').textContent = "Enter your display name";
+  document.getElementById('numberSelection').style.display = 'none';
+  document.getElementById('nameEntry').style.display = 'flex';
+};
+
+window.saveProfile = function() {
+  const name = document.getElementById('nameInput').value.trim();
+  if (!name) return alert("Please enter a name");
+  myName = name;
+  localStorage.setItem('myName_' + myNumber, name);
+  loginAndStart();
+  showScreen('chatListScreen');
+};
+
+// --- SETTINGS PASSWORD LOCK ---
+window.askSettingsPass = function() {
+  document.getElementById('settingsPass').value = '';
+  document.getElementById('modalOverlay').style.display = 'block';
+  document.getElementById('passModal').style.display = 'flex';
+};
+
+window.closePassModal = function() {
+  document.getElementById('modalOverlay').style.display = 'none';
+  document.getElementById('passModal').style.display = 'none';
+};
+
+window.verifySettingsPass = function() {
+  const pass = document.getElementById('settingsPass').value.trim();
+  if (pass === "mosessoft") {
+    closePassModal();
+    openSettings();
+  } else {
+    alert("Incorrect Admin Password");
   }
 };
 
+window.openSettings = function() {
+  document.getElementById('settingsName').value = myName;
+  document.getElementById('settingsNumber').value = myNumber;
+  document.getElementById('settingsProfileName').textContent = myName;
+  document.getElementById('settingsProfileNum').textContent = myNumber;
+  document.getElementById('settingsAvatar').textContent = myName.charAt(0).toUpperCase();
+  showScreen('settingsScreen');
+};
+
+window.changeNumber = function(newNum) {
+  myNumber = newNum;
+  partnerNum = (myNumber === '0745466195') ? '0747723339' : '0745466195';
+  document.getElementById('settingsProfileNum').textContent = myNumber;
+};
+
+window.saveSettings = function() {
+  const newName = document.getElementById('settingsName').value.trim();
+  if (!newName) return alert("Name cannot be empty");
+  
+  myName = newName;
+  localStorage.setItem('myNumber', myNumber);
+  localStorage.setItem('myName_' + myNumber, myName);
+  setDoc(doc(db, 'profiles', myNumber), { name: myName }, { merge: true });
+  
+  document.getElementById('settingsProfileName').textContent = myName;
+  document.getElementById('settingsAvatar').textContent = myName.charAt(0).toUpperCase();
+  
+  alert("Profile updated successfully!");
+  loadContacts();
+  closeSettings();
+};
+
+window.closeSettings = function() { showScreen('chatListScreen'); };
+window.logout = function() { localStorage.clear(); location.reload(); };
+
+// --- APP CORE ---
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+async function loginAndStart() {
+  await signInAnonymously(auth);
+  loadContacts();
+  startBackgroundListener(); // Start listening for notifications
+}
+
+// THIS IS THE NOTIFICATION LISTENER
+function startBackgroundListener() {
+  const q = query(collection(db, 'messages'), orderBy('time'));
+  onSnapshot(q, (snap) => {
+    let newMessages = [];
+    snap.forEach(d => {
+      const m = { id: d.id, ...d.data() };
+      if (!m.deletedFor || !m.deletedFor.includes(myNumber)) {
+        newMessages.push(m);
+      }
+    });
+
+    // If a new message arrived (and it's not from us)
+    if (!isFirstLoad && newMessages.length > lastMessageCount) {
+      const lastMsg = newMessages[newMessages.length - 1];
+      if (lastMsg.sender !== myNumber) {
+        showToast(`💖 ${lastMsg.sender === partnerNum ? "New message from your love!" : "New message!"}`);
+      }
+    }
+    
+    lastMessageCount = newMessages.length;
+    isFirstLoad = false;
+    allMessages = newMessages;
+    
+    // Only re-render if we are on the chat screen
+    if (document.getElementById('chatScreen').classList.contains('active')) {
+      renderMessages();
+    }
+  });
+}
+
+function loadContacts() {
+  onSnapshot(doc(db, 'profiles', partnerNum), (snap) => {
+    let pName = partnerNum;
+    if (snap.exists() && snap.data().name) pName = snap.data().name;
+    
+    document.getElementById('partnerName').textContent = pName;
+    document.getElementById('headerAvatar').textContent = pName.charAt(0).toUpperCase();
+    
+    // Update Chat List UI
+    const q = query(collection(db, 'messages'), orderBy('time'));
+    onSnapshot(q, (msgSnap) => {
+      let lastMsgText = "Tap to start chatting 💖";
+      let draft = localStorage.getItem('draft_' + myNumber);
+      
+      if (draft) {
+        lastMsgText = `<span class="draft-label">[Draft]</span> Sending...`;
+      } else {
+        msgSnap.forEach(d => {
+          const m = d.data();
+          if (!m.deletedFor || !m.deletedFor.includes(myNumber)) {
+            lastMsgText = m.type === 'image' ? "📷 Photo" : m.text;
+          }
+        });
+      }
+
+      document.getElementById('contactsContainer').innerHTML = `
+        <div class="contact-card" onclick="openChat()">
+          <div class="contact-avatar">${pName.charAt(0).toUpperCase()}</div>
+          <div class="contact-info">
+            <h3>${pName}</h3>
+            <p>${lastMsgText}</p>
+          </div>
+        </div>
+      `;
+    });
+  });
+  setDoc(doc(db, 'profiles', myNumber), { name: myName });
+}
+
+window.openChat = function() { showScreen('chatScreen'); startChat(); };
+window.goBack = function() { showScreen('chatListScreen'); };
+
+window.switchTab = function(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  
+  if (tab === 'drafts') {
+    document.getElementById('messages').style.display = 'none';
+    document.getElementById('inputBar').style.display = 'none';
+    document.getElementById('quickEmojis').style.display = 'none';
+    renderDrafts();
+  } else {
+    document.getElementById('messages').style.display = 'flex';
+    document.getElementById('inputBar').style.display = 'flex';
+    document.getElementById('quickEmojis').style.display = 'flex';
+    renderMessages();
+  }
+};
+
+function renderDrafts() {
+  const draftsView = document.getElementById('draftsView');
+  draftsView.style.display = 'flex';
+  const draft = localStorage.getItem('draft_' + myNumber);
+  
+  if (!draft) {
+    draftsView.innerHTML = '<div class="empty">No drafts saved.</div>';
+    return;
+  }
+  
+  draftsView.innerHTML = `
+    <div class="draft-card">
+      <h4>Unsaved Message</h4>
+      <p>${escapeHtml(draft)}</p>
+      <div class="draft-actions">
+        <button class="btn-resume" onclick="resumeDraft()">Resume</button>
+        <button class="btn-discard" onclick="discardDraft()">Discard</button>
+      </div>
+    </div>
+  `;
+}
+
+window.resumeDraft = function() {
+  switchTab('all');
+  document.getElementById('msgInput').focus();
+};
+
+window.discardDraft = function() {
+  localStorage.removeItem('draft_' + myNumber);
+  document.getElementById('msgInput').value = '';
+  renderDrafts();
+  loadContacts();
+};
+
+window.quickEmoji = function(emoji) {
+  document.getElementById('msgInput').value += emoji;
+  saveDraft();
+};
+
 function startChat() {
-  // Presence System
+  const draft = localStorage.getItem('draft_' + myNumber);
+  if (draft) document.getElementById('msgInput').value = draft;
+  
+  switchTab('all');
+
   const presCol = collection(db, 'presence');
   const beat = () => addDoc(presCol, { number: myNumber, ts: Date.now() }).catch(()=>{});
-  
-  beat(); 
-  setInterval(beat, 5000); 
+  beat(); setInterval(beat, 5000); 
 
   onSnapshot(presCol, (snap) => {
     const now = Date.now();
     let otherOnline = false;
     snap.forEach(d => {
       const x = d.data();
-      if (x.number !== myNumber && (now - x.ts) < 15000) otherOnline = true;
+      if (x.number === partnerNum && (now - x.ts) < 15000) otherOnline = true;
     });
-    
     const statusEl = document.getElementById('statusText');
     const statusDot = document.getElementById('status');
-    
-    if (otherOnline) {
-      statusEl.textContent = 'online';
-      statusDot.classList.add('online');
-    } else {
-      statusEl.textContent = 'offline';
-      statusDot.classList.remove('online');
-    }
+    if (otherOnline) { statusEl.textContent = 'Online'; statusDot.classList.add('online'); } 
+    else { statusEl.textContent = 'Offline'; statusDot.classList.remove('online'); }
   });
 
-  // Message Listener
-  const q = query(collection(db, 'messages'), orderBy('time'));
-  onSnapshot(q, (snap) => {
-    const box = document.getElementById('messages');
-    box.innerHTML = '';
-    if (snap.empty) {
-      box.innerHTML = '<div class="empty">No messages yet. Say hi! 👋</div>';
-      return;
-    }
-    snap.forEach(d => renderMsg({ id: d.id, ...d.data() }));
-    box.scrollTop = box.scrollHeight;
-  });
+  renderMessages();
 }
 
-function renderMsg(m) {
+function renderMessages() {
   const box = document.getElementById('messages');
-  const div = document.createElement('div');
-  const mine = m.sender === myNumber;
-  div.className = 'msg ' + (mine ? 'mine' : 'theirs');
-  const t = new Date(m.time || Date.now()).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
-  
-  let content = "";
-  if (m.type === 'image') {
-    content = `<img src="${m.data}" onclick="viewImg('${m.data}')" alt="Photo">`;
-  } else if (m.type === 'file') {
-    content = `<a href="${m.data}" download="${m.text}" class="file-link">📄 ${m.text}</a>`;
-  } else {
-    content = escapeHtml(m.text);
-  }
+  box.innerHTML = '';
+  let lastDate = null;
+  let count = 0;
 
-  let deleteBtn = mine ? `<button class="del-btn" onclick="del('${m.id}')">🗑️ Delete</button>` : '';
-  div.innerHTML = content + `<span class="time">${t}</span>` + deleteBtn;
-  box.appendChild(div);
+  allMessages.forEach(m => {
+    const isMine = m.sender === myNumber;
+    if (currentTab === 'sent' && !isMine) return;
+    if (currentTab === 'received' && isMine) return;
+
+    count++;
+    const msgDate = new Date(m.time).toDateString();
+    if (msgDate !== lastDate) {
+      const div = document.createElement('div');
+      div.className = 'date-divider';
+      div.textContent = (msgDate === new Date().toDateString()) ? 'Today' : msgDate;
+      box.appendChild(div);
+      lastDate = msgDate;
+    }
+
+    const div = document.createElement('div');
+    div.className = 'msg ' + (isMine ? 'mine' : 'theirs');
+    const t = new Date(m.time).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    
+    let content = (m.type === 'image') ? `<img src="${m.data}" onclick="viewImg('${m.data}')">` 
+                : (m.type === 'file') ? `<a href="${m.data}" download="${m.text}" class="file-link">📄 ${m.text}</a>` 
+                : escapeHtml(m.text);
+
+    let tick = "";
+    if (isMine) {
+      tick = (Date.now() - m.time > 3000) ? `<span class="tick">✓✓</span>` : `<span class="tick">✓</span>`;
+    }
+
+    let deleteBtn = `<button class="del-btn" onclick="openDeleteModal('${m.id}')">Delete</button>`;
+    
+    div.innerHTML = content + `<span class="time">${t} ${tick}</span>` + deleteBtn;
+    box.appendChild(div);
+  });
+
+  if (count === 0) box.innerHTML = `<div class="empty">No ${currentTab} messages yet.</div>`;
+  box.scrollTop = box.scrollHeight;
 }
 
 window.send = async function() {
@@ -194,49 +679,48 @@ window.send = async function() {
   const text = input.value.trim();
   if (!text || !myNumber) return;
   input.value = '';
-  try {
-    await addDoc(collection(db, 'messages'), { sender: myNumber, type: 'text', text: text, time: Date.now() });
-  } catch(e) { alert('Send failed: ' + e.message); }
+  localStorage.removeItem('draft_' + myNumber);
+  await addDoc(collection(db, 'messages'), { sender: myNumber, type: 'text', text: text, time: Date.now() });
+  loadContacts();
+};
+
+window.saveDraft = function() { 
+  const val = document.getElementById('msgInput').value;
+  if (val.trim()) localStorage.setItem('draft_' + myNumber, val);
+  else localStorage.removeItem('draft_' + myNumber);
+  loadContacts();
+};
+
+window.openDeleteModal = function(id) { msgToDelete = id; document.getElementById('modalOverlay').style.display = 'block'; document.getElementById('deleteModal').style.display = 'flex'; };
+window.closeDeleteModal = function() { msgToDelete = null; document.getElementById('modalOverlay').style.display = 'none'; document.getElementById('deleteModal').style.display = 'none'; };
+window.confirmDelete = async function(type) {
+  if (!msgToDelete) return;
+  if (type === 'everyone') await deleteDoc(doc(db, 'messages', msgToDelete));
+  else if (type === 'me') await updateDoc(doc(db, 'messages', msgToDelete), { deletedFor: arrayUnion(myNumber) });
+  closeDeleteModal(); loadContacts();
 };
 
 window.uploadFile = function(event) {
   const file = event.target.files[0];
   if (!file) return;
-  if (file.size > 2000000) {
-    alert("File is too large. Please pick a smaller file (under 2MB).");
-    return;
-  }
   const reader = new FileReader();
-  reader.onload = async function(e) {
-    const data = e.target.result;
-    const isImage = file.type.startsWith('image/');
-    try {
-      await addDoc(collection(db, 'messages'), { 
-        sender: myNumber, 
-        type: isImage ? 'image' : 'file',
-        text: file.name,
-        data: data, 
-        time: Date.now() 
-      });
-    } catch(e) { alert("Failed to send file."); }
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = async function() {
+      const canvas = document.createElement('canvas');
+      const scale = 800 / img.width; canvas.width = 800; canvas.height = img.height * scale;
+      const ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const compressed = canvas.toDataURL('image/jpeg', 0.7);
+      await addDoc(collection(db, 'messages'), { sender: myNumber, type: 'image', text: file.name, data: compressed, time: Date.now() });
+      loadContacts();
+    };
+    img.src = e.target.result;
   };
-  reader.readAsDataURL(file);
-  event.target.value = '';
+  reader.readAsDataURL(file); event.target.value = '';
 };
 
-window.del = async function(id) {
-  if (!confirm('Delete this for both of you?')) return;
-  try { await deleteDoc(doc(db, 'messages', id)); } catch(e) {}
-};
-
-window.viewImg = function(src) {
-  document.getElementById('viewerImg').src = src;
-  document.getElementById('viewer').style.display = 'flex';
-};
-window.closeViewer = function() {
-  document.getElementById('viewer').style.display = 'none';
-};
-
+window.viewImg = function(src) { document.getElementById('viewerImg').src = src; document.getElementById('viewer').style.display = 'flex'; };
+window.closeViewer = function() { document.getElementById('viewer').style.display = 'none'; };
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 </script>
 </body>
