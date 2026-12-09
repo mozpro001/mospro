@@ -19,7 +19,7 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
 @keyframes slideUp{to{transform:translateY(0)}}
 @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
 
-/* Lock Screen */
+/* Lock Screen & Setup */
 #lockScreen{justify-content:center;align-items:center;padding:24px;background:radial-gradient(circle at top right, #1f0b15, #08080a)}
 .heart-icon{font-size:60px;margin-bottom:20px;animation:float 3s ease-in-out infinite}
 #lockScreen h1{font-size:34px;font-weight:700;background:-webkit-linear-gradient(45deg, #ff6b9d, #ff8e53);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;letter-spacing:-1px}
@@ -27,9 +27,6 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
 #lockScreen input{padding:18px;border-radius:20px;border:1px solid #333;background:rgba(255,255,255,0.03);color:#fff;width:100%;max-width:300px;font-size:16px;text-align:center;outline:none;margin-bottom:16px;transition:0.3s}
 #lockScreen input:focus{border-color:#ff6b9d;background:rgba(255,255,255,0.05)}
 #lockScreen button{padding:18px;border-radius:20px;border:none;background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff;font-size:16px;font-weight:700;cursor:pointer;width:100%;max-width:300px;box-shadow:0 10px 25px rgba(255,107,157,0.3)}
-#lockScreen button:active{transform:scale(0.98)}
-
-/* Setup Screen */
 #setupScreen{justify-content:center;align-items:center;padding:24px;background:radial-gradient(circle at bottom left, #1f0b15, #08080a)}
 #setupScreen h1{font-size:28px;font-weight:700;margin-bottom:8px}
 #setupScreen p{font-size:14px;color:#888;margin-bottom:32px}
@@ -84,6 +81,13 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
 #status.online .dot{background:#4caf50;box-shadow:0 0 10px #4caf50}
 #status.online span{color:#4caf50}
 
+/* THREE DOTS MENU */
+.dots-btn{background:rgba(255,255,255,0.05);border:none;color:#fff;width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;justify-content:center;align-items:center}
+.dots-menu{display:none;position:absolute;top:60px;right:20px;background:#1c1c1e;border-radius:16px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,0.8);z-index:100;flex-direction:column;border:1px solid #333;width:200px}
+.dots-menu button{background:none;border:none;color:#fff;text-align:left;padding:15px;font-size:15px;font-weight:600;cursor:pointer;border-radius:10px}
+.dots-menu button:hover{background:rgba(255,255,255,0.05)}
+.dots-menu .red-text{color:#ff4444}
+
 /* TABS */
 #tabsBar{display:flex;background:#08080a;border-bottom:1px solid #1a1a1a;padding:0 10px}
 .tab-btn{flex:1;padding:16px 0;background:none;border:none;color:#666;font-size:14px;font-weight:700;cursor:pointer;border-bottom:2px solid transparent;transition:0.2s}
@@ -91,48 +95,48 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
 
 #messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:16px}
 .date-divider{text-align:center;font-size:12px;color:#666;margin:20px 0;background:rgba(255,255,255,0.05);padding:6px 16px;border-radius:20px;align-self:center;font-weight:600}
-.msg{max-width:80%;padding:14px 18px;border-radius:24px;font-size:15px;word-wrap:break-word;position:relative;line-height:1.5;display:flex;flex-direction:column;animation:popIn 0.2s ease-out}
-.msg.mine{background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff;align-self:flex-end;border-bottom-right-radius:6px;box-shadow:0 5px 15px rgba(255,107,157,0.2)}
-.msg.theirs{background:#1a1a1c;color:#fff;align-self:flex-start;border-bottom-left-radius:6px;border:1px solid #222}
+.msg-row{display:flex;align-items:center;gap:10px;width:100%;position:relative}
+.msg-row.mine{justify-content:flex-end}
+.msg-row.theirs{justify-content:flex-start}
+.checkbox{width:22px;height:22px;accent-color:#ff6b9d;cursor:pointer;display:none;flex-shrink:0;}
+.msg{max-width:75%;padding:14px 18px;border-radius:24px;font-size:15px;word-wrap:break-word;position:relative;line-height:1.5;display:flex;flex-direction:column;animation:popIn 0.2s ease-out}
+.msg.mine{background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff;border-bottom-right-radius:6px;box-shadow:0 5px 15px rgba(255,107,157,0.2)}
+.msg.theirs{background:#1a1a1c;color:#fff;border-bottom-left-radius:6px;border:1px solid #222}
 .msg img{max-width:100%;border-radius:16px;margin-top:8px;cursor:pointer;max-height:300px;object-fit:cover}
 .msg .time{font-size:11px;opacity:.8;margin-top:6px;float:right;display:flex;align-items:center;gap:4px;font-weight:600}
-.msg .file-link{background:rgba(0,0,0,0.2);padding:12px;border-radius:14px;margin-top:8px;color:#fff;text-decoration:none;font-weight:600;display:flex;align-items:center;gap:8px}
-.del-btn{background:none;border:none;color:rgba(255,255,255,0.6);font-size:12px;cursor:pointer;margin-top:8px;align-self:flex-end;text-decoration:underline;padding:0;font-weight:600}
+.msg .file-link{background:rgba(0,0,0,0.2);padding:12px;border-radius:14px;margin-top:8px;color:#fff;text-decoration:none;font-weight:600;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.download-btn{background:rgba(255,255,255,0.2);border:none;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:13px;color:#fff;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;width:100%;z-index:5}
+.download-btn:active{background:rgba(255,255,255,0.4)}
+.del-btn{background:none;border:none;color:rgba(255,255,255,0.7);font-size:12px;cursor:pointer;margin-top:8px;align-self:flex-end;text-decoration:underline;padding:0;font-weight:600}
 .tick{font-size:14px;color:rgba(255,255,255,0.9);margin-left:4px}
 
 /* Quick Emojis */
 #quickEmojis{display:flex;gap:10px;padding:10px 20px;overflow-x:auto;background:#08080a}
 .emoji-btn{background:rgba(255,255,255,0.05);border:1px solid #222;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer;flex-shrink:0;display:flex;justify-content:center;align-items:center}
-.emoji-btn:active{transform:scale(0.9)}
-
-/* Draft Tab View */
-#draftsView{display:none;flex:1;padding:20px;flex-direction:column;gap:15px;background:#08080a;overflow-y:auto}
-.draft-card{background:rgba(255,255,255,0.02);padding:20px;border-radius:24px;border:1px solid #1a1a1a}
-.draft-card h4{color:#ff6b9d;font-size:12px;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
-.draft-card p{font-size:15px;color:#fff;margin-bottom:20px;line-height:1.5}
-.draft-actions{display:flex;gap:10px}
-.draft-actions button{padding:12px 20px;border-radius:14px;border:none;font-weight:700;cursor:pointer;font-size:14px}
-.btn-resume{background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff}
-.btn-discard{background:rgba(255,68,68,0.1);color:#ff4444}
 
 #inputBar{display:flex;gap:10px;padding:16px 20px;background:rgba(8,8,10,0.8);backdrop-filter:blur(20px);border-top:1px solid #1a1a1a;align-items:center;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
-#inputBar input[type="text"]{flex:1;padding:16px 20px;border-radius:28px;border:1px solid #222;background:rgba(255,255,255,0.05);color:#fff;font-size:15px;outline:none;transition:0.2s}
+#inputBar input[type="text"]{flex:1;padding:16px 20px;border-radius:28px;border:1px solid #222;background:rgba(255,255,255,0.05);color:#fff;font-size:15px;outline:none}
 #inputBar input[type="text"]:focus{border-color:#ff6b9d;background:rgba(255,255,255,0.08)}
 .icon-btn{background:rgba(255,255,255,0.05);color:#fff;border:1px solid #222;border-radius:50%;width:50px;height:50px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-#sendBtn{padding:0 24px;border-radius:28px;border:none;background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff;font-weight:700;cursor:pointer;height:50px;font-size:15px;box-shadow:0 5px 15px rgba(255,107,157,0.2)}
+#sendBtn{padding:0 24px;border-radius:28px;border:none;background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff;font-weight:700;cursor:pointer;height:50px;font-size:15px;box-shadow:0 5px 15px rgba(255,107,157,0.2);user-select:none;-webkit-user-select:none}
 #fileInput,#cameraInput{display:none}
 .empty{text-align:center;color:#666;margin-top:60px;font-size:15px;font-weight:600}
 
 /* Modals */
 #viewer{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:9999;justify-content:center;align-items:center;flex-direction:column;backdrop-filter:blur(10px)}
 #viewer img{max-width:100%;max-height:85%;object-fit:contain;border-radius:16px}
-#viewer button{position:absolute;top:24px;right:24px;background:rgba(255,255,255,0.1);color:#fff;border:none;padding:14px 24px;border-radius:30px;font-weight:700;cursor:pointer}
-#deleteModal{display:none;position:fixed;bottom:0;left:0;width:100%;background:#121214;border-radius:28px 28px 0 0;padding:24px;z-index:10000;flex-direction:column;gap:12px;transform:translateY(100%);animation:slideUp 0.3s forwards;border-top:1px solid #222}
+#viewer .viewer-actions{position:absolute;top:24px;right:24px;display:flex;gap:10px}
+#viewer button{background:rgba(255,255,255,0.1);color:#fff;border:none;padding:14px 24px;border-radius:30px;font-weight:700;cursor:pointer}
+
+#deleteModal, #scheduleModal, #multiDeleteModal{display:none;position:fixed;bottom:0;left:0;width:100%;background:#121214;border-radius:28px 28px 0 0;padding:24px;z-index:10000;flex-direction:column;gap:12px;transform:translateY(100%);animation:slideUp 0.3s forwards;border-top:1px solid #222}
 .modal-btn{width:100%;padding:20px;border-radius:18px;border:none;font-size:16px;font-weight:700;cursor:pointer;text-align:center}
 .modal-btn-red{background:rgba(255,68,68,0.1);color:#ff4444}
 .modal-btn-grey{background:#1a1a1c;color:#fff;border:1px solid #222}
 .modal-btn-cancel{background:none;color:#888;margin-top:8px}
 #modalOverlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999;backdrop-filter:blur(3px)}
+
+#scheduleModal input[type="datetime-local"]{padding:16px;border-radius:14px;border:1px solid #333;background:#08080a;color:#fff;font-size:16px;outline:none;width:100%;margin-bottom:10px}
+#scheduleModal h3{text-align:center;margin-bottom:10px}
 
 /* Settings Password Modal */
 #passModal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%, -50%);background:#121214;padding:24px;border-radius:24px;z-index:10001;width:90%;max-width:350px;flex-direction:column;gap:16px;border:1px solid #222;box-shadow:0 20px 40px rgba(0,0,0,0.8)}
@@ -151,7 +155,6 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
 </head>
 <body>
 
-<!-- TOAST FOR NOTIFICATIONS -->
 <div id="toast">🔔 New Message!</div>
 
 <!-- 1. PASSWORD SCREEN -->
@@ -168,12 +171,10 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
 <div id="setupScreen" class="screen">
   <h1 id="setupTitle">Welcome</h1>
   <p id="setupSubtitle">Select your number</p>
-  
   <div id="numberSelection" class="setup-options">
     <button class="num-btn" onclick="selectNumber('0745466195')"><span>0745466195</span><span style="color:#ff6b9d;">→</span></button>
     <button class="num-btn" onclick="selectNumber('0747723339')"><span>0747723339</span><span style="color:#ff6b9d;">→</span></button>
   </div>
-
   <div id="nameEntry">
     <input type="text" id="nameInput" placeholder="What is your name?">
     <button onclick="saveProfile()">Start Chatting</button>
@@ -218,7 +219,7 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
 </div>
 
 <!-- 5. CHAT ROOM -->
-<div id="chatScreen" class="screen">
+<div id="chatScreen" class="screen" style="position:relative;">
   <div id="header">
     <button class="back-btn" onclick="goBack()">←</button>
     <div class="header-avatar" id="headerAvatar">P</div>
@@ -226,17 +227,25 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
       <h2 id="partnerName">Partner</h2>
       <span id="status"><span class="dot"></span><span id="statusText">connecting...</span></span>
     </div>
+    <!-- THREE DOTS MENU BUTTON -->
+    <button class="dots-btn" onclick="toggleMenu()">⋮</button>
+  </div>
+
+  <!-- THE MENU -->
+  <div class="dots-menu" id="dotsMenu">
+    <button onclick="toggleSelectMode()" id="selectMenuBtn">Select Messages</button>
+    <button class="red-text" onclick="selectAllMessages()" id="selectAllBtn" style="display:none">Select All</button>
+    <button class="red-text" onclick="deleteSelected()" id="deleteSelBtn" style="display:none">Delete Selected</button>
+    <button onclick="cancelSelect()" id="cancelSelBtn" style="display:none">Cancel Selection</button>
   </div>
 
   <div id="tabsBar">
     <button class="tab-btn active" id="tab-all" onclick="switchTab('all')">All</button>
     <button class="tab-btn" id="tab-sent" onclick="switchTab('sent')">Sent</button>
     <button class="tab-btn" id="tab-received" onclick="switchTab('received')">Received</button>
-    <button class="tab-btn" id="tab-drafts" onclick="switchTab('drafts')">Drafts</button>
   </div>
 
   <div id="messages"></div>
-  <div id="draftsView"></div>
 
   <div id="quickEmojis">
     <button class="emoji-btn" onclick="quickEmoji('❤️')">❤️</button>
@@ -258,14 +267,35 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
 </div>
 
 <!-- MODALS -->
-<div id="modalOverlay" onclick="closeDeleteModal()"></div>
+<div id="modalOverlay" onclick="closeModals()"></div>
+
+<!-- Delete Single Modal -->
 <div id="deleteModal">
-  <button class="modal-btn modal-btn-red" onclick="confirmDelete('everyone')">Delete for Everyone</button>
+  <button class="modal-btn modal-btn-red" id="delEveryoneBtn" onclick="confirmDelete('everyone')">Delete for Everyone</button>
   <button class="modal-btn modal-btn-grey" onclick="confirmDelete('me')">Delete for Me</button>
-  <button class="modal-btn modal-btn-cancel" onclick="closeDeleteModal()">Cancel</button>
+  <button class="modal-btn modal-btn-cancel" onclick="closeModals()">Cancel</button>
 </div>
-<div id="viewer" onclick="closeViewer()">
-  <button>Close ✕</button>
+
+<!-- Multi Delete Modal -->
+<div id="multiDeleteModal">
+  <button class="modal-btn modal-btn-red" onclick="confirmMultiDelete('me')">Delete Selected for Me</button>
+  <button class="modal-btn modal-btn-grey" onclick="cancelSelect()">Cancel</button>
+</div>
+
+<!-- Schedule Modal -->
+<div id="scheduleModal">
+  <h3>⏰ Schedule Message</h3>
+  <input type="datetime-local" id="scheduleTime">
+  <button class="modal-btn modal-btn-grey" onclick="scheduleMessage()" style="background:#ff6b9d;color:#fff">Schedule</button>
+  <button class="modal-btn modal-btn-cancel" onclick="closeModals()">Cancel</button>
+</div>
+
+<!-- Image Viewer -->
+<div id="viewer">
+  <div class="viewer-actions">
+    <button id="downloadBtn">📥 Save</button>
+    <button onclick="closeViewer()">✕</button>
+  </div>
   <img id="viewerImg" src="">
 </div>
 
@@ -303,47 +333,53 @@ let partnerNum = null;
 let msgToDelete = null;
 let allMessages = [];
 let currentTab = 'all';
+let isFirstLoad = true;
 let lastMessageCount = 0;
-let isFirstLoad = true; // Prevents notification on first load
+let selectMode = false;
+let selectedMsgs = [];
 
-// --- NOTIFICATION SYSTEM ---
-function playNotificationSound() {
+// --- NOTIFICATION & SOUND ---
+function playDing() {
   try {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     const audioCtx = new AudioContext();
     const oscillator = audioCtx.createOscillator();
     const gainNode = audioCtx.createGain();
-    
     oscillator.type = 'sine';
-    oscillator.frequency.setValueAtTime(800, audioCtx.currentTime); // Sweet ding sound
+    oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
     oscillator.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.1);
-    
     gainNode.gain.setValueAtTime(0.5, audioCtx.currentTime);
     gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
-    
     oscillator.connect(gainNode);
     gainNode.connect(audioCtx.destination);
     oscillator.start();
     oscillator.stop(audioCtx.currentTime + 0.3);
-  } catch(e) { console.log("Audio blocked by browser"); }
+  } catch(e) {}
 }
 
 function showToast(msg) {
   const toast = document.getElementById('toast');
   toast.textContent = msg;
   toast.classList.add('show');
-  
-  // Vibrate phone if supported
   if (navigator.vibrate) navigator.vibrate([200, 100, 200]); 
-  
-  playNotificationSound();
-  
-  setTimeout(() => {
-    toast.classList.remove('show');
-  }, 4000);
+  playDing();
+  setTimeout(() => { toast.classList.remove('show'); }, 4000);
 }
 
-// --- AUTO-LOGIN ---
+// --- SCHEDULED MESSAGES BACKGROUND CHECKER ---
+setInterval(() => {
+  if (!myNumber) return;
+  const now = Date.now();
+  allMessages.forEach(async (m) => {
+    if (m.scheduledTime && m.scheduledTime <= now && !m.delivered) {
+      try {
+        await updateDoc(doc(db, 'messages', m.id), { delivered: true, time: now });
+      } catch(e) {}
+    }
+  });
+}, 5000);
+
+// --- AUTO LOGIN ---
 window.addEventListener('load', () => {
   const isUnlocked = localStorage.getItem('proses_unlocked');
   const savedNum = localStorage.getItem('myNumber');
@@ -359,39 +395,23 @@ window.addEventListener('load', () => {
 });
 
 window.checkPass = function() {
-  const pass = document.getElementById('passInput').value.trim();
-  if (pass === "mospro") {
+  if (document.getElementById('passInput').value.trim() === "mospro") {
     localStorage.setItem('proses_unlocked', 'true');
-    
     const savedNum = localStorage.getItem('myNumber');
     if (savedNum) {
       myNumber = savedNum;
       partnerNum = (myNumber === '0745466195') ? '0747723339' : '0745466195';
       myName = localStorage.getItem('myName_' + myNumber);
-      if (myName) {
-        loginAndStart();
-        showScreen('chatListScreen');
-      } else {
-        document.getElementById('setupTitle').textContent = "Your Profile";
-        document.getElementById('setupSubtitle').textContent = "Enter your display name";
-        document.getElementById('numberSelection').style.display = 'none';
-        document.getElementById('nameEntry').style.display = 'flex';
-        showScreen('setupScreen');
-      }
-    } else {
-      showScreen('setupScreen');
-    }
-  } else {
-    document.getElementById('passErr').textContent = 'Wrong password';
-  }
+      if (myName) { loginAndStart(); showScreen('chatListScreen'); }
+      else { showScreen('setupScreen'); document.getElementById('numberSelection').style.display = 'none'; document.getElementById('nameEntry').style.display = 'flex'; }
+    } else { showScreen('setupScreen'); }
+  } else { document.getElementById('passErr').textContent = 'Wrong password'; }
 };
 
 window.selectNumber = function(num) {
   myNumber = num;
   partnerNum = (num === '0745466195') ? '0747723339' : '0745466195';
   localStorage.setItem('myNumber', myNumber);
-  document.getElementById('setupTitle').textContent = "Your Profile";
-  document.getElementById('setupSubtitle').textContent = "Enter your display name";
   document.getElementById('numberSelection').style.display = 'none';
   document.getElementById('nameEntry').style.display = 'flex';
 };
@@ -401,32 +421,21 @@ window.saveProfile = function() {
   if (!name) return alert("Please enter a name");
   myName = name;
   localStorage.setItem('myName_' + myNumber, name);
-  loginAndStart();
-  showScreen('chatListScreen');
+  loginAndStart(); showScreen('chatListScreen');
 };
 
-// --- SETTINGS PASSWORD LOCK ---
+// --- SETTINGS ---
 window.askSettingsPass = function() {
   document.getElementById('settingsPass').value = '';
   document.getElementById('modalOverlay').style.display = 'block';
   document.getElementById('passModal').style.display = 'flex';
 };
-
-window.closePassModal = function() {
-  document.getElementById('modalOverlay').style.display = 'none';
-  document.getElementById('passModal').style.display = 'none';
-};
-
+window.closePassModal = function() { closeModals(); };
 window.verifySettingsPass = function() {
-  const pass = document.getElementById('settingsPass').value.trim();
-  if (pass === "mosessoft") {
-    closePassModal();
-    openSettings();
-  } else {
-    alert("Incorrect Admin Password");
-  }
+  if (document.getElementById('settingsPass').value.trim() === "mosessoft") {
+    closePassModal(); openSettings();
+  } else { alert("Incorrect Admin Password"); }
 };
-
 window.openSettings = function() {
   document.getElementById('settingsName').value = myName;
   document.getElementById('settingsNumber').value = myNumber;
@@ -435,73 +444,53 @@ window.openSettings = function() {
   document.getElementById('settingsAvatar').textContent = myName.charAt(0).toUpperCase();
   showScreen('settingsScreen');
 };
-
 window.changeNumber = function(newNum) {
   myNumber = newNum;
   partnerNum = (myNumber === '0745466195') ? '0747723339' : '0745466195';
   document.getElementById('settingsProfileNum').textContent = myNumber;
 };
-
 window.saveSettings = function() {
   const newName = document.getElementById('settingsName').value.trim();
   if (!newName) return alert("Name cannot be empty");
-  
   myName = newName;
   localStorage.setItem('myNumber', myNumber);
   localStorage.setItem('myName_' + myNumber, myName);
   setDoc(doc(db, 'profiles', myNumber), { name: myName }, { merge: true });
-  
-  document.getElementById('settingsProfileName').textContent = myName;
-  document.getElementById('settingsAvatar').textContent = myName.charAt(0).toUpperCase();
-  
-  alert("Profile updated successfully!");
-  loadContacts();
-  closeSettings();
+  alert("Profile updated!"); loadContacts(); closeSettings();
 };
-
 window.closeSettings = function() { showScreen('chatListScreen'); };
 window.logout = function() { localStorage.clear(); location.reload(); };
 
-// --- APP CORE ---
+// --- CORE ---
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
 }
-
 async function loginAndStart() {
   await signInAnonymously(auth);
   loadContacts();
-  startBackgroundListener(); // Start listening for notifications
+  startBackgroundListener();
 }
 
-// THIS IS THE NOTIFICATION LISTENER
 function startBackgroundListener() {
   const q = query(collection(db, 'messages'), orderBy('time'));
   onSnapshot(q, (snap) => {
     let newMessages = [];
     snap.forEach(d => {
       const m = { id: d.id, ...d.data() };
-      if (!m.deletedFor || !m.deletedFor.includes(myNumber)) {
+      if ((!m.scheduledTime || m.delivered) && (!m.deletedFor || !m.deletedFor.includes(myNumber))) {
         newMessages.push(m);
       }
     });
 
-    // If a new message arrived (and it's not from us)
     if (!isFirstLoad && newMessages.length > lastMessageCount) {
       const lastMsg = newMessages[newMessages.length - 1];
-      if (lastMsg.sender !== myNumber) {
-        showToast(`💖 ${lastMsg.sender === partnerNum ? "New message from your love!" : "New message!"}`);
-      }
+      if (lastMsg.sender !== myNumber) showToast(`💖 New message from your love!`);
     }
-    
     lastMessageCount = newMessages.length;
     isFirstLoad = false;
     allMessages = newMessages;
-    
-    // Only re-render if we are on the chat screen
-    if (document.getElementById('chatScreen').classList.contains('active')) {
-      renderMessages();
-    }
+    if (document.getElementById('chatScreen').classList.contains('active')) renderMessages();
   });
 }
 
@@ -509,36 +498,27 @@ function loadContacts() {
   onSnapshot(doc(db, 'profiles', partnerNum), (snap) => {
     let pName = partnerNum;
     if (snap.exists() && snap.data().name) pName = snap.data().name;
-    
     document.getElementById('partnerName').textContent = pName;
     document.getElementById('headerAvatar').textContent = pName.charAt(0).toUpperCase();
     
-    // Update Chat List UI
     const q = query(collection(db, 'messages'), orderBy('time'));
     onSnapshot(q, (msgSnap) => {
       let lastMsgText = "Tap to start chatting 💖";
       let draft = localStorage.getItem('draft_' + myNumber);
-      
-      if (draft) {
-        lastMsgText = `<span class="draft-label">[Draft]</span> Sending...`;
-      } else {
+      if (draft) { lastMsgText = `<span class="draft-label">[Draft]</span> Sending...`; } 
+      else {
         msgSnap.forEach(d => {
           const m = d.data();
-          if (!m.deletedFor || !m.deletedFor.includes(myNumber)) {
+          if ((!m.scheduledTime || m.delivered) && (!m.deletedFor || !m.deletedFor.includes(myNumber))) {
             lastMsgText = m.type === 'image' ? "📷 Photo" : m.text;
           }
         });
       }
-
       document.getElementById('contactsContainer').innerHTML = `
         <div class="contact-card" onclick="openChat()">
           <div class="contact-avatar">${pName.charAt(0).toUpperCase()}</div>
-          <div class="contact-info">
-            <h3>${pName}</h3>
-            <p>${lastMsgText}</p>
-          </div>
-        </div>
-      `;
+          <div class="contact-info"><h3>${pName}</h3><p>${lastMsgText}</p></div>
+        </div>`;
     });
   });
   setDoc(doc(db, 'profiles', myNumber), { name: myName });
@@ -551,85 +531,74 @@ window.switchTab = function(tab) {
   currentTab = tab;
   document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
   document.getElementById('tab-' + tab).classList.add('active');
-  
-  if (tab === 'drafts') {
-    document.getElementById('messages').style.display = 'none';
-    document.getElementById('inputBar').style.display = 'none';
-    document.getElementById('quickEmojis').style.display = 'none';
-    renderDrafts();
-  } else {
-    document.getElementById('messages').style.display = 'flex';
-    document.getElementById('inputBar').style.display = 'flex';
-    document.getElementById('quickEmojis').style.display = 'flex';
-    renderMessages();
-  }
-};
-
-function renderDrafts() {
-  const draftsView = document.getElementById('draftsView');
-  draftsView.style.display = 'flex';
-  const draft = localStorage.getItem('draft_' + myNumber);
-  
-  if (!draft) {
-    draftsView.innerHTML = '<div class="empty">No drafts saved.</div>';
-    return;
-  }
-  
-  draftsView.innerHTML = `
-    <div class="draft-card">
-      <h4>Unsaved Message</h4>
-      <p>${escapeHtml(draft)}</p>
-      <div class="draft-actions">
-        <button class="btn-resume" onclick="resumeDraft()">Resume</button>
-        <button class="btn-discard" onclick="discardDraft()">Discard</button>
-      </div>
-    </div>
-  `;
-}
-
-window.resumeDraft = function() {
-  switchTab('all');
-  document.getElementById('msgInput').focus();
-};
-
-window.discardDraft = function() {
-  localStorage.removeItem('draft_' + myNumber);
-  document.getElementById('msgInput').value = '';
-  renderDrafts();
-  loadContacts();
-};
-
-window.quickEmoji = function(emoji) {
-  document.getElementById('msgInput').value += emoji;
-  saveDraft();
+  renderMessages();
 };
 
 function startChat() {
   const draft = localStorage.getItem('draft_' + myNumber);
   if (draft) document.getElementById('msgInput').value = draft;
-  
   switchTab('all');
-
-  const presCol = collection(db, 'presence');
-  const beat = () => addDoc(presCol, { number: myNumber, ts: Date.now() }).catch(()=>{});
-  beat(); setInterval(beat, 5000); 
-
-  onSnapshot(presCol, (snap) => {
-    const now = Date.now();
-    let otherOnline = false;
-    snap.forEach(d => {
-      const x = d.data();
-      if (x.number === partnerNum && (now - x.ts) < 15000) otherOnline = true;
-    });
-    const statusEl = document.getElementById('statusText');
-    const statusDot = document.getElementById('status');
-    if (otherOnline) { statusEl.textContent = 'Online'; statusDot.classList.add('online'); } 
-    else { statusEl.textContent = 'Offline'; statusDot.classList.remove('online'); }
-  });
-
   renderMessages();
 }
 
+// --- THREE DOTS MENU LOGIC ---
+window.toggleMenu = function() {
+  const menu = document.getElementById('dotsMenu');
+  menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+};
+
+window.toggleSelectMode = function() {
+  selectMode = !selectMode;
+  document.getElementById('dotsMenu').style.display = 'none';
+  document.getElementById('selectMenuBtn').style.display = selectMode ? 'none' : 'block';
+  document.getElementById('selectAllBtn').style.display = selectMode ? 'block' : 'none';
+  document.getElementById('deleteSelBtn').style.display = selectMode ? 'block' : 'none';
+  document.getElementById('cancelSelBtn').style.display = selectMode ? 'block' : 'none';
+  
+  document.querySelectorAll('.checkbox').forEach(c => c.style.display = selectMode ? 'block' : 'none');
+  if (!selectMode) {
+    selectedMsgs = [];
+    document.querySelectorAll('.checkbox').forEach(c => c.checked = false);
+  }
+  renderMessages();
+};
+
+window.selectAllMessages = function() {
+  selectedMsgs = [];
+  document.querySelectorAll('.checkbox').forEach(c => {
+    c.checked = true;
+    selectedMsgs.push(c.value);
+  });
+  document.getElementById('dotsMenu').style.display = 'none';
+  document.getElementById('modalOverlay').style.display = 'block';
+  document.getElementById('multiDeleteModal').style.display = 'flex';
+};
+
+window.deleteSelected = function() {
+  if (selectedMsgs.length === 0) return alert("No messages selected!");
+  document.getElementById('dotsMenu').style.display = 'none';
+  document.getElementById('modalOverlay').style.display = 'block';
+  document.getElementById('multiDeleteModal').style.display = 'flex';
+};
+
+window.cancelSelect = function() {
+  selectMode = false;
+  selectedMsgs = [];
+  document.querySelectorAll('.checkbox').forEach(c => { c.checked = false; c.style.display = 'none'; });
+  document.getElementById('dotsMenu').style.display = 'none';
+  closeModals();
+  renderMessages();
+};
+
+window.confirmMultiDelete = async function() {
+  for (let id of selectedMsgs) {
+    await updateDoc(doc(db, 'messages', id), { deletedFor: arrayUnion(myNumber) });
+  }
+  cancelSelect();
+  loadContacts();
+};
+
+// --- RENDER MESSAGES ---
 function renderMessages() {
   const box = document.getElementById('messages');
   box.innerHTML = '';
@@ -640,8 +609,8 @@ function renderMessages() {
     const isMine = m.sender === myNumber;
     if (currentTab === 'sent' && !isMine) return;
     if (currentTab === 'received' && isMine) return;
-
     count++;
+
     const msgDate = new Date(m.time).toDateString();
     if (msgDate !== lastDate) {
       const div = document.createElement('div');
@@ -651,28 +620,69 @@ function renderMessages() {
       lastDate = msgDate;
     }
 
+    const row = document.createElement('div');
+    row.className = 'msg-row ' + (isMine ? 'mine' : 'theirs');
+    
+    let chk = `<input type="checkbox" class="checkbox" id="chk-${m.id}" value="${m.id}" onchange="handleCheck('${m.id}')" ${selectMode ? 'style="display:block"' : ''} ${selectedMsgs.includes(m.id) ? 'checked' : ''}>`;
+
     const div = document.createElement('div');
     div.className = 'msg ' + (isMine ? 'mine' : 'theirs');
-    const t = new Date(m.time).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
     
-    let content = (m.type === 'image') ? `<img src="${m.data}" onclick="viewImg('${m.data}')">` 
-                : (m.type === 'file') ? `<a href="${m.data}" download="${m.text}" class="file-link">📄 ${m.text}</a>` 
-                : escapeHtml(m.text);
-
-    let tick = "";
-    if (isMine) {
-      tick = (Date.now() - m.time > 3000) ? `<span class="tick">✓✓</span>` : `<span class="tick">✓</span>`;
+    let content = "";
+    if (m.type === 'image') {
+      content = `<img src="${m.data}" onclick="viewImg('${m.data}')">`;
+      content += `<button class="download-btn" onclick="downloadMedia('${m.data}', 'proses_img.jpg')">📥 Save Image</button>`;
+    } else if (m.type === 'file') {
+      content = `<a href="${m.data}" download="${m.text}" class="file-link">📄 ${m.text} <span style="font-size:10px;">(Click to save)</span></a>`;
+    } else {
+      content = escapeHtml(m.text);
     }
 
-    let deleteBtn = `<button class="del-btn" onclick="openDeleteModal('${m.id}')">Delete</button>`;
+    let tick = isMine ? (Date.now() - m.time > 3000 ? `<span class="tick">✓✓</span>` : `<span class="tick">✓</span>`) : "";
+    let delBtn = `<button class="del-btn" onclick="openDeleteModal('${m.id}')">Delete</button>`;
     
-    div.innerHTML = content + `<span class="time">${t} ${tick}</span>` + deleteBtn;
-    box.appendChild(div);
+    div.innerHTML = content + `<span class="time">${new Date(m.time).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})} ${tick}</span>` + delBtn;
+    row.innerHTML = chk;
+    row.appendChild(div);
+    box.appendChild(row);
   });
 
   if (count === 0) box.innerHTML = `<div class="empty">No ${currentTab} messages yet.</div>`;
   box.scrollTop = box.scrollHeight;
 }
+
+window.handleCheck = function(id) {
+  if (selectedMsgs.includes(id)) selectedMsgs = selectedMsgs.filter(m => m !== id);
+  else selectedMsgs.push(id);
+};
+
+// --- SCHEDULED SEND ---
+let pressTimer;
+const sendBtn = document.getElementById('sendBtn');
+sendBtn.addEventListener('mousedown', () => { pressTimer = setTimeout(openScheduleModal, 800); });
+sendBtn.addEventListener('mouseup', () => { clearTimeout(pressTimer); });
+sendBtn.addEventListener('touchstart', (e) => { pressTimer = setTimeout(openScheduleModal, 800); });
+sendBtn.addEventListener('touchend', () => { clearTimeout(pressTimer); });
+
+window.openScheduleModal = function() {
+  if (!document.getElementById('msgInput').value.trim()) return;
+  document.getElementById('modalOverlay').style.display = 'block';
+  document.getElementById('scheduleModal').style.display = 'flex';
+};
+
+window.scheduleMessage = async function() {
+  const timeVal = document.getElementById('scheduleTime').value;
+  if (!timeVal) return alert("Please pick a date and time");
+  const scheduledTime = new Date(timeVal).getTime();
+  const text = document.getElementById('msgInput').value.trim();
+  
+  await addDoc(collection(db, 'messages'), { 
+    sender: myNumber, type: 'text', text: text, time: scheduledTime, scheduledTime: scheduledTime, delivered: false 
+  });
+  document.getElementById('msgInput').value = '';
+  closeModals();
+  alert("Message scheduled!");
+};
 
 window.send = async function() {
   const input = document.getElementById('msgInput');
@@ -691,15 +701,28 @@ window.saveDraft = function() {
   loadContacts();
 };
 
-window.openDeleteModal = function(id) { msgToDelete = id; document.getElementById('modalOverlay').style.display = 'block'; document.getElementById('deleteModal').style.display = 'flex'; };
-window.closeDeleteModal = function() { msgToDelete = null; document.getElementById('modalOverlay').style.display = 'none'; document.getElementById('deleteModal').style.display = 'none'; };
+// --- SINGLE DELETE ---
+window.openDeleteModal = function(id) {
+  const msg = allMessages.find(m => m.id === id);
+  msgToDelete = id;
+  // Only sender can delete for everyone
+  if (msg.sender === myNumber) {
+    document.getElementById('delEveryoneBtn').style.display = 'block';
+  } else {
+    document.getElementById('delEveryoneBtn').style.display = 'none';
+  }
+  document.getElementById('modalOverlay').style.display = 'block';
+  document.getElementById('deleteModal').style.display = 'flex';
+};
+
 window.confirmDelete = async function(type) {
   if (!msgToDelete) return;
   if (type === 'everyone') await deleteDoc(doc(db, 'messages', msgToDelete));
   else if (type === 'me') await updateDoc(doc(db, 'messages', msgToDelete), { deletedFor: arrayUnion(myNumber) });
-  closeDeleteModal(); loadContacts();
+  closeModals(); loadContacts();
 };
 
+// --- MEDIA & DOWNLOADS ---
 window.uploadFile = function(event) {
   const file = event.target.files[0];
   if (!file) return;
@@ -719,8 +742,29 @@ window.uploadFile = function(event) {
   reader.readAsDataURL(file); event.target.value = '';
 };
 
-window.viewImg = function(src) { document.getElementById('viewerImg').src = src; document.getElementById('viewer').style.display = 'flex'; };
+window.viewImg = function(src) {
+  document.getElementById('viewerImg').src = src;
+  document.getElementById('downloadBtn').onclick = () => downloadMedia(src, 'proses_photo.jpg');
+  document.getElementById('viewer').style.display = 'flex';
+};
+
+window.downloadMedia = function(dataUrl, filename) {
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+};
+
 window.closeViewer = function() { document.getElementById('viewer').style.display = 'none'; };
+window.closeModals = function() {
+  document.getElementById('modalOverlay').style.display = 'none';
+  document.getElementById('deleteModal').style.display = 'none';
+  document.getElementById('multiDeleteModal').style.display = 'none';
+  document.getElementById('scheduleModal').style.display = 'none';
+  document.getElementById('passModal').style.display = 'none';
+};
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 </script>
 </body>
