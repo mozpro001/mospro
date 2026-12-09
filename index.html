@@ -35,7 +35,6 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
 .num-btn:hover{border-color:#ff6b9d;background:rgba(255,107,157,0.1)}
 #nameEntry{display:none;flex-direction:column;width:100%;max-width:300px;gap:12px;animation:fadeIn 0.4s ease}
 #nameEntry input{padding:18px;border-radius:18px;border:1px solid #222;background:rgba(255,255,255,0.03);color:#fff;font-size:16px;outline:none}
-#nameEntry input:focus{border-color:#ff6b9d}
 #nameEntry button{padding:18px;border-radius:18px;border:none;background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
 
 /* Chat List */
@@ -70,7 +69,7 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
 .save-btn{width:100%;padding:18px;border-radius:18px;border:none;background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:16px;box-shadow:0 10px 20px rgba(255,107,157,0.2)}
 
 /* Chat Room */
-#chatScreen{background:#08080a}
+#chatScreen{background:#08080a;position:relative;}
 #header{background:rgba(8,8,10,0.8);backdrop-filter:blur(20px);padding:16px 20px;display:flex;align-items:center;border-bottom:1px solid #1a1a1a;position:sticky;top:0;z-index:10}
 #header .back-btn{background:rgba(255,255,255,0.05);border:none;color:#fff;width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer;margin-right:12px;display:flex;justify-content:center;align-items:center}
 #header .header-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg, #ff6b9d, #ff8e53);display:flex;justify-content:center;align-items:center;font-weight:700;margin-right:12px;font-size:18px}
@@ -80,13 +79,27 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
 #status .dot{width:6px;height:6px;border-radius:50%;background:#666}
 #status.online .dot{background:#4caf50;box-shadow:0 0 10px #4caf50}
 #status.online span{color:#4caf50}
-
-/* THREE DOTS MENU */
 .dots-btn{background:rgba(255,255,255,0.05);border:none;color:#fff;width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;justify-content:center;align-items:center}
-.dots-menu{display:none;position:absolute;top:60px;right:20px;background:#1c1c1e;border-radius:16px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,0.8);z-index:100;flex-direction:column;border:1px solid #333;width:200px}
-.dots-menu button{background:none;border:none;color:#fff;text-align:left;padding:15px;font-size:15px;font-weight:600;cursor:pointer;border-radius:10px}
-.dots-menu button:hover{background:rgba(255,255,255,0.05)}
-.dots-menu .red-text{color:#ff4444}
+
+/* Selection Mode Header */
+#selectionHeader{display:none;background:rgba(255,107,157,0.1);padding:16px 20px;align-items:center;border-bottom:1px solid #ff6b9d;position:sticky;top:0;z-index:11}
+#selectionHeader h2{font-size:18px;font-weight:700;color:#ff6b9d;flex:1}
+#selectionHeader .cancel-btn{background:none;border:none;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+
+/* Floating Selection Bar */
+#floatingBar{display:none;position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:#1c1c1e;border-radius:30px;padding:10px 20px;box-shadow:0 10px 30px rgba(0,0,0,0.8);z-index:100;align-items:center;gap:20px;border:1px solid #333;animation:slideUp 0.3s forwards}
+#floatingBar button{background:none;border:none;color:#fff;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
+#floatingBar .delete-btn{color:#ff4444}
+
+/* VOICE RECORDING OVERLAY */
+#recordOverlay{display:none;position:absolute;bottom:0;left:0;width:100%;background:#1c1c1e;padding:20px;z-index:50;flex-direction:column;gap:15px;border-radius:28px 28px 0 0;border-top:2px solid #ff6b9d;animation:slideUp 0.3s forwards}
+#recordOverlay .recording-status{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.red-dot{width:12px;height:12px;border-radius:50%;background:#ff4444;animation:popIn 1s infinite alternate}
+.record-actions{display:flex;gap:10px;justify-content:center;align-items:center}
+.record-actions button{padding:14px 20px;border-radius:20px;border:none;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px}
+.btn-record-del{background:rgba(255,68,68,0.1);color:#ff4444}
+.btn-record-stop{background:#333;color:#fff}
+.btn-record-send{background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff}
 
 /* TABS */
 #tabsBar{display:flex;background:#08080a;border-bottom:1px solid #1a1a1a;padding:0 10px}
@@ -95,20 +108,24 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
 
 #messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:16px}
 .date-divider{text-align:center;font-size:12px;color:#666;margin:20px 0;background:rgba(255,255,255,0.05);padding:6px 16px;border-radius:20px;align-self:center;font-weight:600}
-.msg-row{display:flex;align-items:center;gap:10px;width:100%;position:relative}
+.msg-row{display:flex;align-items:center;gap:10px;width:100%;position:relative;transition:0.2s;border-radius:20px;padding:2px}
+.msg-row.selected{background:rgba(255,107,157,0.15);border:1px solid rgba(255,107,157,0.3)}
 .msg-row.mine{justify-content:flex-end}
 .msg-row.theirs{justify-content:flex-start}
 .checkbox{width:22px;height:22px;accent-color:#ff6b9d;cursor:pointer;display:none;flex-shrink:0;}
-.msg{max-width:75%;padding:14px 18px;border-radius:24px;font-size:15px;word-wrap:break-word;position:relative;line-height:1.5;display:flex;flex-direction:column;animation:popIn 0.2s ease-out}
+.msg{max-width:75%;padding:14px 18px;border-radius:24px;font-size:15px;word-wrap:break-word;position:relative;line-height:1.5;display:flex;flex-direction:column;animation:popIn 0.2s ease-out;cursor:pointer}
 .msg.mine{background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff;border-bottom-right-radius:6px;box-shadow:0 5px 15px rgba(255,107,157,0.2)}
 .msg.theirs{background:#1a1a1c;color:#fff;border-bottom-left-radius:6px;border:1px solid #222}
-.msg img{max-width:100%;border-radius:16px;margin-top:8px;cursor:pointer;max-height:300px;object-fit:cover}
+.msg img{max-width:100%;border-radius:16px;margin-top:8px;max-height:300px;object-fit:cover}
 .msg .time{font-size:11px;opacity:.8;margin-top:6px;float:right;display:flex;align-items:center;gap:4px;font-weight:600}
 .msg .file-link{background:rgba(0,0,0,0.2);padding:12px;border-radius:14px;margin-top:8px;color:#fff;text-decoration:none;font-weight:600;display:flex;align-items:center;gap:8px;justify-content:space-between}
 .download-btn{background:rgba(255,255,255,0.2);border:none;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:13px;color:#fff;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;width:100%;z-index:5}
-.download-btn:active{background:rgba(255,255,255,0.4)}
-.del-btn{background:none;border:none;color:rgba(255,255,255,0.7);font-size:12px;cursor:pointer;margin-top:8px;align-self:flex-end;text-decoration:underline;padding:0;font-weight:600}
 .tick{font-size:14px;color:rgba(255,255,255,0.9);margin-left:4px}
+
+/* Audio Player Inside Chat */
+.audio-player{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,0.2);padding:10px;border-radius:14px;margin-top:8px;width:220px}
+.audio-player .play-btn{background:#fff;color:#ff6b9d;border:none;border-radius:50%;width:30px;height:30px;font-size:14px;font-weight:bold;cursor:pointer;display:flex;justify-content:center;align-items:center;flex-shrink:0}
+.audio-player .waveform{flex:1;height:20px;background:linear-gradient(90deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.2) 100%);border-radius:10px;opacity:0.5}
 
 /* Quick Emojis */
 #quickEmojis{display:flex;gap:10px;padding:10px 20px;overflow-x:auto;background:#08080a}
@@ -118,7 +135,8 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
 #inputBar input[type="text"]{flex:1;padding:16px 20px;border-radius:28px;border:1px solid #222;background:rgba(255,255,255,0.05);color:#fff;font-size:15px;outline:none}
 #inputBar input[type="text"]:focus{border-color:#ff6b9d;background:rgba(255,255,255,0.08)}
 .icon-btn{background:rgba(255,255,255,0.05);color:#fff;border:1px solid #222;border-radius:50%;width:50px;height:50px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-#sendBtn{padding:0 24px;border-radius:28px;border:none;background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff;font-weight:700;cursor:pointer;height:50px;font-size:15px;box-shadow:0 5px 15px rgba(255,107,157,0.2);user-select:none;-webkit-user-select:none}
+#micBtn{background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff;border:none;border-radius:50%;width:50px;height:50px;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 15px rgba(255,107,157,0.3)}
+#sendBtn{padding:0 24px;border-radius:28px;border:none;background:linear-gradient(135deg, #ff6b9d, #ff8e53);color:#fff;font-weight:700;cursor:pointer;height:50px;font-size:15px;box-shadow:0 5px 15px rgba(255,107,157,0.2)}
 #fileInput,#cameraInput{display:none}
 .empty{text-align:center;color:#666;margin-top:60px;font-size:15px;font-weight:600}
 
@@ -128,17 +146,13 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
 #viewer .viewer-actions{position:absolute;top:24px;right:24px;display:flex;gap:10px}
 #viewer button{background:rgba(255,255,255,0.1);color:#fff;border:none;padding:14px 24px;border-radius:30px;font-weight:700;cursor:pointer}
 
-#deleteModal, #scheduleModal, #multiDeleteModal{display:none;position:fixed;bottom:0;left:0;width:100%;background:#121214;border-radius:28px 28px 0 0;padding:24px;z-index:10000;flex-direction:column;gap:12px;transform:translateY(100%);animation:slideUp 0.3s forwards;border-top:1px solid #222}
+#deleteModal, #scheduleModal{display:none;position:fixed;bottom:0;left:0;width:100%;background:#121214;border-radius:28px 28px 0 0;padding:24px;z-index:10000;flex-direction:column;gap:12px;transform:translateY(100%);animation:slideUp 0.3s forwards;border-top:1px solid #222}
 .modal-btn{width:100%;padding:20px;border-radius:18px;border:none;font-size:16px;font-weight:700;cursor:pointer;text-align:center}
 .modal-btn-red{background:rgba(255,68,68,0.1);color:#ff4444}
 .modal-btn-grey{background:#1a1a1c;color:#fff;border:1px solid #222}
 .modal-btn-cancel{background:none;color:#888;margin-top:8px}
 #modalOverlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999;backdrop-filter:blur(3px)}
 
-#scheduleModal input[type="datetime-local"]{padding:16px;border-radius:14px;border:1px solid #333;background:#08080a;color:#fff;font-size:16px;outline:none;width:100%;margin-bottom:10px}
-#scheduleModal h3{text-align:center;margin-bottom:10px}
-
-/* Settings Password Modal */
 #passModal{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%, -50%);background:#121214;padding:24px;border-radius:24px;z-index:10001;width:90%;max-width:350px;flex-direction:column;gap:16px;border:1px solid #222;box-shadow:0 20px 40px rgba(0,0,0,0.8)}
 #passModal h3{text-align:center;font-size:18px;margin-bottom:10px}
 #passModal input{padding:16px;border-radius:14px;border:1px solid #333;background:#08080a;color:#fff;text-align:center;font-size:16px;outline:none}
@@ -148,7 +162,6 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
 #passModal .btn-ok{background:#ff6b9d;color:#fff}
 #passModal .btn-cancel{background:#1a1a1c;color:#fff}
 
-/* TOAST NOTIFICATION */
 #toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);background:#ff6b9d;color:#fff;padding:14px 24px;border-radius:30px;font-weight:700;font-size:14px;box-shadow:0 10px 25px rgba(255,107,157,0.4);z-index:99999;transition:0.3s;display:flex;align-items:center;gap:10px;opacity:0}
 #toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 </style>
@@ -157,7 +170,6 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
 
 <div id="toast">🔔 New Message!</div>
 
-<!-- 1. PASSWORD SCREEN -->
 <div id="lockScreen" class="screen active">
   <div class="heart-icon">💖</div>
   <h1>PROSES</h1>
@@ -167,7 +179,6 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
   <p id="passErr" style="color:#ff4444;font-size:13px;min-height:18px;margin-top:10px"></p>
 </div>
 
-<!-- 2. SETUP SCREEN -->
 <div id="setupScreen" class="screen">
   <h1 id="setupTitle">Welcome</h1>
   <p id="setupSubtitle">Select your number</p>
@@ -181,7 +192,6 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
   </div>
 </div>
 
-<!-- 3. CHAT LIST -->
 <div id="chatListScreen" class="screen">
   <div id="listHeader">
     <h2>Chats</h2>
@@ -190,7 +200,6 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
   <div id="contactsContainer" class="contact-list"></div>
 </div>
 
-<!-- 4. SETTINGS -->
 <div id="settingsScreen" class="screen">
   <div id="settingsHeader">
     <button onclick="closeSettings()">←</button>
@@ -218,8 +227,8 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
   <button class="danger-btn" onclick="logout()">Log Out</button>
 </div>
 
-<!-- 5. CHAT ROOM -->
-<div id="chatScreen" class="screen" style="position:relative;">
+<div id="chatScreen" class="screen">
+  <!-- NORMAL HEADER -->
   <div id="header">
     <button class="back-btn" onclick="goBack()">←</button>
     <div class="header-avatar" id="headerAvatar">P</div>
@@ -227,16 +236,18 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
       <h2 id="partnerName">Partner</h2>
       <span id="status"><span class="dot"></span><span id="statusText">connecting...</span></span>
     </div>
-    <!-- THREE DOTS MENU BUTTON -->
     <button class="dots-btn" onclick="toggleMenu()">⋮</button>
   </div>
 
-  <!-- THE MENU -->
-  <div class="dots-menu" id="dotsMenu">
-    <button onclick="toggleSelectMode()" id="selectMenuBtn">Select Messages</button>
-    <button class="red-text" onclick="selectAllMessages()" id="selectAllBtn" style="display:none">Select All</button>
-    <button class="red-text" onclick="deleteSelected()" id="deleteSelBtn" style="display:none">Delete Selected</button>
-    <button onclick="cancelSelect()" id="cancelSelBtn" style="display:none">Cancel Selection</button>
+  <!-- SELECTION HEADER -->
+  <div id="selectionHeader">
+    <h2 id="selCount">0 Selected</h2>
+    <button class="cancel-btn" onclick="cancelSelect()">Cancel</button>
+  </div>
+
+  <!-- MENU -->
+  <div class="dots-menu" id="dotsMenu" style="display:none;position:absolute;top:60px;right:20px;background:#1c1c1e;border-radius:16px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,0.8);z-index:100;flex-direction:column;border:1px solid #333;width:200px">
+    <button onclick="enterSelectMode()" style="background:none;border:none;color:#fff;text-align:left;padding:15px;font-size:15px;font-weight:600;cursor:pointer;border-radius:10px">Select Messages</button>
   </div>
 
   <div id="tabsBar">
@@ -245,7 +256,30 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
     <button class="tab-btn" id="tab-received" onclick="switchTab('received')">Received</button>
   </div>
 
-  <div id="messages"></div>
+  <div id="messages" style="padding-bottom:100px;"></div>
+
+  <!-- VOICE RECORDING OVERLAY -->
+  <div id="recordOverlay">
+    <div class="recording-status">
+      <div style="display:flex;align-items:center;gap:8px;color:#ff4444">
+        <div class="red-dot"></div> Recording <span id="recTime">0:00</span>
+      </div>
+      <div style="font-size:12px;color:#888">Max 60s</div>
+    </div>
+    <audio id="audioPreview" controls style="width:100%;display:none;margin-bottom:10px"></audio>
+    <div class="record-actions">
+      <button class="btn-record-del" onclick="cancelRecording()">🗑️ Cancel</button>
+      <button class="btn-record-stop" id="stopBtn" onclick="stopRecording()">⏹ Stop</button>
+      <button class="btn-record-send" id="sendAudioBtn" style="display:none" onclick="sendAudio()">➡️ Send</button>
+    </div>
+  </div>
+
+  <!-- FLOATING ACTION BAR -->
+  <div id="floatingBar">
+    <button onclick="selectAll()">Select All</button>
+    <div style="width:1px;height:20px;background:#333"></div>
+    <button class="delete-btn" onclick="deleteSelected()">🗑️ Delete</button>
+  </div>
 
   <div id="quickEmojis">
     <button class="emoji-btn" onclick="quickEmoji('❤️')">❤️</button>
@@ -262,35 +296,21 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
     <button class="icon-btn" onclick="document.getElementById('fileInput').click()">📎</button>
     <input type="file" id="fileInput" onchange="uploadFile(event)">
     <input type="text" id="msgInput" placeholder="Message..." onkeydown="if(event.key==='Enter')send()" oninput="saveDraft()">
-    <button id="sendBtn" onclick="send()">Send</button>
+    <!-- MIC BUTTON ADDED HERE -->
+    <button id="micBtn" onclick="startRecording()">🎙️</button>
+    <button id="sendBtn" onclick="send()" style="display:none">Send</button>
   </div>
 </div>
 
 <!-- MODALS -->
 <div id="modalOverlay" onclick="closeModals()"></div>
 
-<!-- Delete Single Modal -->
 <div id="deleteModal">
   <button class="modal-btn modal-btn-red" id="delEveryoneBtn" onclick="confirmDelete('everyone')">Delete for Everyone</button>
   <button class="modal-btn modal-btn-grey" onclick="confirmDelete('me')">Delete for Me</button>
   <button class="modal-btn modal-btn-cancel" onclick="closeModals()">Cancel</button>
 </div>
 
-<!-- Multi Delete Modal -->
-<div id="multiDeleteModal">
-  <button class="modal-btn modal-btn-red" onclick="confirmMultiDelete('me')">Delete Selected for Me</button>
-  <button class="modal-btn modal-btn-grey" onclick="cancelSelect()">Cancel</button>
-</div>
-
-<!-- Schedule Modal -->
-<div id="scheduleModal">
-  <h3>⏰ Schedule Message</h3>
-  <input type="datetime-local" id="scheduleTime">
-  <button class="modal-btn modal-btn-grey" onclick="scheduleMessage()" style="background:#ff6b9d;color:#fff">Schedule</button>
-  <button class="modal-btn modal-btn-cancel" onclick="closeModals()">Cancel</button>
-</div>
-
-<!-- Image Viewer -->
 <div id="viewer">
   <div class="viewer-actions">
     <button id="downloadBtn">📥 Save</button>
@@ -299,7 +319,6 @@ body{background:#08080a;color:#fff;height:100dvh;display:flex;flex-direction:col
   <img id="viewerImg" src="">
 </div>
 
-<!-- SETTINGS PASSWORD MODAL -->
 <div id="passModal">
   <h3>🔒 Admin Access</h3>
   <input type="password" id="settingsPass" placeholder="Enter password" onkeydown="if(event.key==='Enter')verifySettingsPass()">
@@ -338,7 +357,13 @@ let lastMessageCount = 0;
 let selectMode = false;
 let selectedMsgs = [];
 
-// --- NOTIFICATION & SOUND ---
+// --- AUDIO RECORDING VARIABLES ---
+let mediaRecorder;
+let audioChunks = [];
+let recordInterval;
+let recordSeconds = 0;
+let recordedAudioBase64 = null;
+
 function playDing() {
   try {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -366,20 +391,6 @@ function showToast(msg) {
   setTimeout(() => { toast.classList.remove('show'); }, 4000);
 }
 
-// --- SCHEDULED MESSAGES BACKGROUND CHECKER ---
-setInterval(() => {
-  if (!myNumber) return;
-  const now = Date.now();
-  allMessages.forEach(async (m) => {
-    if (m.scheduledTime && m.scheduledTime <= now && !m.delivered) {
-      try {
-        await updateDoc(doc(db, 'messages', m.id), { delivered: true, time: now });
-      } catch(e) {}
-    }
-  });
-}, 5000);
-
-// --- AUTO LOGIN ---
 window.addEventListener('load', () => {
   const isUnlocked = localStorage.getItem('proses_unlocked');
   const savedNum = localStorage.getItem('myNumber');
@@ -424,7 +435,6 @@ window.saveProfile = function() {
   loginAndStart(); showScreen('chatListScreen');
 };
 
-// --- SETTINGS ---
 window.askSettingsPass = function() {
   document.getElementById('settingsPass').value = '';
   document.getElementById('modalOverlay').style.display = 'block';
@@ -461,7 +471,6 @@ window.saveSettings = function() {
 window.closeSettings = function() { showScreen('chatListScreen'); };
 window.logout = function() { localStorage.clear(); location.reload(); };
 
-// --- CORE ---
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -478,7 +487,7 @@ function startBackgroundListener() {
     let newMessages = [];
     snap.forEach(d => {
       const m = { id: d.id, ...d.data() };
-      if ((!m.scheduledTime || m.delivered) && (!m.deletedFor || !m.deletedFor.includes(myNumber))) {
+      if (!m.deletedFor || !m.deletedFor.includes(myNumber)) {
         newMessages.push(m);
       }
     });
@@ -509,8 +518,10 @@ function loadContacts() {
       else {
         msgSnap.forEach(d => {
           const m = d.data();
-          if ((!m.scheduledTime || m.delivered) && (!m.deletedFor || !m.deletedFor.includes(myNumber))) {
-            lastMsgText = m.type === 'image' ? "📷 Photo" : m.text;
+          if (!m.deletedFor || !m.deletedFor.includes(myNumber)) {
+            if (m.type === 'audio') lastMsgText = "🎙️ Voice Note";
+            else if (m.type === 'image') lastMsgText = "📷 Photo";
+            else lastMsgText = m.text;
           }
         });
       }
@@ -539,67 +550,95 @@ function startChat() {
   if (draft) document.getElementById('msgInput').value = draft;
   switchTab('all');
   renderMessages();
+  toggleInputBar(); // Show correct buttons
 }
 
-// --- THREE DOTS MENU LOGIC ---
+window.toggleInputBar = function() {
+  const val = document.getElementById('msgInput').value.trim();
+  if (val.length > 0) {
+    document.getElementById('micBtn').style.display = 'none';
+    document.getElementById('sendBtn').style.display = 'block';
+  } else {
+    document.getElementById('micBtn').style.display = 'flex';
+    document.getElementById('sendBtn').style.display = 'none';
+  }
+};
+
+// --- PROFESSIONAL SELECTION MODE ---
 window.toggleMenu = function() {
   const menu = document.getElementById('dotsMenu');
   menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
 };
 
-window.toggleSelectMode = function() {
-  selectMode = !selectMode;
+window.enterSelectMode = function() {
+  selectMode = true;
   document.getElementById('dotsMenu').style.display = 'none';
-  document.getElementById('selectMenuBtn').style.display = selectMode ? 'none' : 'block';
-  document.getElementById('selectAllBtn').style.display = selectMode ? 'block' : 'none';
-  document.getElementById('deleteSelBtn').style.display = selectMode ? 'block' : 'none';
-  document.getElementById('cancelSelBtn').style.display = selectMode ? 'block' : 'none';
-  
-  document.querySelectorAll('.checkbox').forEach(c => c.style.display = selectMode ? 'block' : 'none');
-  if (!selectMode) {
-    selectedMsgs = [];
-    document.querySelectorAll('.checkbox').forEach(c => c.checked = false);
-  }
-  renderMessages();
-};
-
-window.selectAllMessages = function() {
+  document.getElementById('header').style.display = 'none';
+  document.getElementById('selectionHeader').style.display = 'flex';
+  document.getElementById('floatingBar').style.display = 'flex';
   selectedMsgs = [];
-  document.querySelectorAll('.checkbox').forEach(c => {
-    c.checked = true;
-    selectedMsgs.push(c.value);
-  });
-  document.getElementById('dotsMenu').style.display = 'none';
-  document.getElementById('modalOverlay').style.display = 'block';
-  document.getElementById('multiDeleteModal').style.display = 'flex';
-};
-
-window.deleteSelected = function() {
-  if (selectedMsgs.length === 0) return alert("No messages selected!");
-  document.getElementById('dotsMenu').style.display = 'none';
-  document.getElementById('modalOverlay').style.display = 'block';
-  document.getElementById('multiDeleteModal').style.display = 'flex';
+  updateSelCount();
+  renderMessages();
 };
 
 window.cancelSelect = function() {
   selectMode = false;
   selectedMsgs = [];
-  document.querySelectorAll('.checkbox').forEach(c => { c.checked = false; c.style.display = 'none'; });
-  document.getElementById('dotsMenu').style.display = 'none';
-  closeModals();
+  document.getElementById('header').style.display = 'flex';
+  document.getElementById('selectionHeader').style.display = 'none';
+  document.getElementById('floatingBar').style.display = 'none';
   renderMessages();
 };
 
-window.confirmMultiDelete = async function() {
-  for (let id of selectedMsgs) {
-    await updateDoc(doc(db, 'messages', id), { deletedFor: arrayUnion(myNumber) });
+window.updateSelCount = function() {
+  document.getElementById('selCount').textContent = `${selectedMsgs.length} Selected`;
+};
+
+window.handleCheck = function(id) {
+  if (selectedMsgs.includes(id)) {
+    selectedMsgs = selectedMsgs.filter(m => m !== id);
+  } else {
+    selectedMsgs.push(id);
   }
+  updateSelCount();
+  renderMessages();
+};
+
+window.selectAll = function() {
+  selectedMsgs = allMessages.map(m => m.id);
+  updateSelCount();
+  renderMessages();
+};
+
+window.deleteSelected = function() {
+  if (selectedMsgs.length === 0) return alert("No messages selected");
+  if (!confirm(`Delete ${selectedMsgs.length} messages for you?`)) return;
+  selectedMsgs.forEach(async (id) => {
+    await updateDoc(doc(db, 'messages', id), { deletedFor: arrayUnion(myNumber) });
+  });
   cancelSelect();
   loadContacts();
 };
 
+// LONG PRESS TO DELETE SINGLE
+let longPressTimer;
+function attachLongPress(div, id, sender) {
+  const start = () => {
+    longPressTimer = setTimeout(() => {
+      if (selectMode) return;
+      openDeleteModal(id, sender);
+    }, 600);
+  };
+  const cancel = () => { clearTimeout(longPressTimer); };
+  div.addEventListener('mousedown', start);
+  div.addEventListener('touchstart', start);
+  div.addEventListener('mouseup', cancel);
+  div.addEventListener('touchend', cancel);
+  div.addEventListener('mouseleave', cancel);
+}
+
 // --- RENDER MESSAGES ---
-function renderMessages() {
+window.renderMessages = function() {
   const box = document.getElementById('messages');
   box.innerHTML = '';
   let lastDate = null;
@@ -621,27 +660,37 @@ function renderMessages() {
     }
 
     const row = document.createElement('div');
-    row.className = 'msg-row ' + (isMine ? 'mine' : 'theirs');
-    
-    let chk = `<input type="checkbox" class="checkbox" id="chk-${m.id}" value="${m.id}" onchange="handleCheck('${m.id}')" ${selectMode ? 'style="display:block"' : ''} ${selectedMsgs.includes(m.id) ? 'checked' : ''}>`;
+    const isSel = selectedMsgs.includes(m.id);
+    row.className = 'msg-row ' + (isMine ? 'mine' : 'theirs') + (isSel ? ' selected' : '');
+    row.onclick = () => { if (selectMode) handleCheck(m.id); };
+
+    let chk = `<input type="checkbox" class="checkbox" id="chk-${m.id}" ${isSel ? 'checked' : ''} ${selectMode ? 'style="display:block"' : ''} onchange="handleCheck('${m.id}')">`;
 
     const div = document.createElement('div');
     div.className = 'msg ' + (isMine ? 'mine' : 'theirs');
     
     let content = "";
     if (m.type === 'image') {
-      content = `<img src="${m.data}" onclick="viewImg('${m.data}')">`;
-      content += `<button class="download-btn" onclick="downloadMedia('${m.data}', 'proses_img.jpg')">📥 Save Image</button>`;
+      content = `<img src="${m.data}" onclick="event.stopPropagation(); viewImg('${m.data}')">`;
     } else if (m.type === 'file') {
-      content = `<a href="${m.data}" download="${m.text}" class="file-link">📄 ${m.text} <span style="font-size:10px;">(Click to save)</span></a>`;
+      content = `<a href="${m.data}" download="${m.text}" onclick="event.stopPropagation();" class="file-link">📄 ${m.text} (Click to save)</a>`;
+    } else if (m.type === 'audio') {
+      content = `
+        <div class="audio-player" onclick="event.stopPropagation();">
+          <button class="play-btn" onclick="playAudio('${m.data}', this)">▶</button>
+          <div class="waveform"></div>
+          <span style="font-size:12px;font-weight:600">${m.duration}s</span>
+        </div>`;
     } else {
       content = escapeHtml(m.text);
     }
 
     let tick = isMine ? (Date.now() - m.time > 3000 ? `<span class="tick">✓✓</span>` : `<span class="tick">✓</span>`) : "";
-    let delBtn = `<button class="del-btn" onclick="openDeleteModal('${m.id}')">Delete</button>`;
     
-    div.innerHTML = content + `<span class="time">${new Date(m.time).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})} ${tick}</span>` + delBtn;
+    div.innerHTML = content + `<span class="time">${new Date(m.time).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})} ${tick}</span>`;
+    
+    if (!selectMode) attachLongPress(div, m.id, m.sender);
+
     row.innerHTML = chk;
     row.appendChild(div);
     box.appendChild(row);
@@ -651,37 +700,86 @@ function renderMessages() {
   box.scrollTop = box.scrollHeight;
 }
 
-window.handleCheck = function(id) {
-  if (selectedMsgs.includes(id)) selectedMsgs = selectedMsgs.filter(m => m !== id);
-  else selectedMsgs.push(id);
+// --- AUDIO RECORDING & PLAYBACK ---
+window.startRecording = async function() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    mediaRecorder = new MediaRecorder(stream);
+    audioChunks = [];
+
+    mediaRecorder.ondataavailable = event => { audioChunks.push(event.data); };
+    
+    mediaRecorder.onstop = () => {
+      const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+      const reader = new FileReader();
+      reader.readAsDataURL(audioBlob); 
+      reader.onloadend = () => {
+        recordedAudioBase64 = reader.result;
+        document.getElementById('audioPreview').src = recordedAudioBase64;
+        document.getElementById('audioPreview').style.display = 'block';
+        document.getElementById('stopBtn').style.display = 'none';
+        document.getElementById('sendAudioBtn').style.display = 'block';
+      };
+    };
+
+    mediaRecorder.start();
+    document.getElementById('recordOverlay').style.display = 'flex';
+    document.getElementById('stopBtn').style.display = 'block';
+    document.getElementById('sendAudioBtn').style.display = 'none';
+    document.getElementById('audioPreview').style.display = 'none';
+    
+    recordSeconds = 0;
+    document.getElementById('recTime').textContent = '0:00';
+    
+    recordInterval = setInterval(() => {
+      recordSeconds++;
+      const mins = Math.floor(recordSeconds / 60);
+      const secs = recordSeconds % 60;
+      document.getElementById('recTime').textContent = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+      
+      if (recordSeconds >= 60) { // AUTO STOP AT 60s
+        stopRecording();
+      }
+    }, 1000);
+
+  } catch (err) {
+    alert("Microphone access denied. Please allow microphone permissions in your browser/phone settings.");
+  }
 };
 
-// --- SCHEDULED SEND ---
-let pressTimer;
-const sendBtn = document.getElementById('sendBtn');
-sendBtn.addEventListener('mousedown', () => { pressTimer = setTimeout(openScheduleModal, 800); });
-sendBtn.addEventListener('mouseup', () => { clearTimeout(pressTimer); });
-sendBtn.addEventListener('touchstart', (e) => { pressTimer = setTimeout(openScheduleModal, 800); });
-sendBtn.addEventListener('touchend', () => { clearTimeout(pressTimer); });
-
-window.openScheduleModal = function() {
-  if (!document.getElementById('msgInput').value.trim()) return;
-  document.getElementById('modalOverlay').style.display = 'block';
-  document.getElementById('scheduleModal').style.display = 'flex';
+window.stopRecording = function() {
+  if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+    mediaRecorder.stop();
+    clearInterval(recordInterval);
+    mediaRecorder.stream.getTracks().forEach(track => track.stop());
+  }
 };
 
-window.scheduleMessage = async function() {
-  const timeVal = document.getElementById('scheduleTime').value;
-  if (!timeVal) return alert("Please pick a date and time");
-  const scheduledTime = new Date(timeVal).getTime();
-  const text = document.getElementById('msgInput').value.trim();
-  
+window.cancelRecording = function() {
+  stopRecording();
+  recordedAudioBase64 = null;
+  document.getElementById('recordOverlay').style.display = 'none';
+};
+
+window.sendAudio = async function() {
+  if (!recordedAudioBase64) return;
   await addDoc(collection(db, 'messages'), { 
-    sender: myNumber, type: 'text', text: text, time: scheduledTime, scheduledTime: scheduledTime, delivered: false 
+    sender: myNumber, type: 'audio', data: recordedAudioBase64, duration: recordSeconds, time: Date.now() 
   });
-  document.getElementById('msgInput').value = '';
-  closeModals();
-  alert("Message scheduled!");
+  cancelRecording();
+  loadContacts();
+};
+
+window.playAudio = function(src, btn) {
+  const audio = new Audio(src);
+  audio.play();
+  btn.textContent = '⏸';
+  audio.onended = () => { btn.textContent = '▶'; };
+  btn.onclick = (e) => {
+    e.stopPropagation();
+    if (audio.paused) { audio.play(); btn.textContent = '⏸'; }
+    else { audio.pause(); btn.textContent = '▶'; }
+  };
 };
 
 window.send = async function() {
@@ -690,6 +788,7 @@ window.send = async function() {
   if (!text || !myNumber) return;
   input.value = '';
   localStorage.removeItem('draft_' + myNumber);
+  toggleInputBar();
   await addDoc(collection(db, 'messages'), { sender: myNumber, type: 'text', text: text, time: Date.now() });
   loadContacts();
 };
@@ -699,14 +798,13 @@ window.saveDraft = function() {
   if (val.trim()) localStorage.setItem('draft_' + myNumber, val);
   else localStorage.removeItem('draft_' + myNumber);
   loadContacts();
+  toggleInputBar(); // Show mic or send based on text
 };
 
 // --- SINGLE DELETE ---
-window.openDeleteModal = function(id) {
-  const msg = allMessages.find(m => m.id === id);
+window.openDeleteModal = function(id, sender) {
   msgToDelete = id;
-  // Only sender can delete for everyone
-  if (msg.sender === myNumber) {
+  if (sender === myNumber) {
     document.getElementById('delEveryoneBtn').style.display = 'block';
   } else {
     document.getElementById('delEveryoneBtn').style.display = 'none';
@@ -761,8 +859,6 @@ window.closeViewer = function() { document.getElementById('viewer').style.displa
 window.closeModals = function() {
   document.getElementById('modalOverlay').style.display = 'none';
   document.getElementById('deleteModal').style.display = 'none';
-  document.getElementById('multiDeleteModal').style.display = 'none';
-  document.getElementById('scheduleModal').style.display = 'none';
   document.getElementById('passModal').style.display = 'none';
 };
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
