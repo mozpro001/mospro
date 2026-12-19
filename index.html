@@ -31,6 +31,33 @@
 .chatSearch:focus{border-color:var(--accent)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+
+/* Restored PROSES NOVA motion system */
+@keyframes novaScreenIn{from{opacity:0;transform:translateY(12px) scale(.992)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes novaPhotoIn{0%{opacity:0;transform:scale(.94) translateY(14px);filter:blur(5px)}100%{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}}
+@keyframes novaGlow{0%,100%{box-shadow:0 12px 35px #ff83b722}50%{box-shadow:0 18px 55px #ff83b755}}
+@keyframes novaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes novaShine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.screen.active{animation:novaScreenIn .32s cubic-bezier(.2,.75,.25,1) both}
+#welcomeScreen.active .welcomePhoto{animation:novaPhotoIn .75s cubic-bezier(.2,.8,.2,1) both,novaGlow 4s ease-in-out 1s infinite}
+#welcomeScreen.active .welcomeTitle{animation:novaScreenIn .55s .16s both}
+#welcomeScreen.active .welcomeSub{animation:novaScreenIn .55s .24s both}
+#welcomeScreen.active #enterWorld{animation:novaScreenIn .55s .32s both,novaFloat 3.2s 1.2s ease-in-out infinite}
+.card,.tile,.setting,.loveQuote{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.tile:active,.setting:active{transform:scale(.99)}
+.btn,.tool,.person,.nav button,.bottomnav button,.send,.voice-btn,.more,.saveMediaBtn{transition:transform .16s ease,filter .2s ease,background .2s ease,box-shadow .2s ease}
+.btn:active,.tool:active,.person:active,.nav button:active,.bottomnav button:active,.send:active,.saveMediaBtn:active{transform:scale(.97);filter:brightness(1.08)}
+.btn:not(.alt){background-size:200% 100%;animation:novaShine 7s linear infinite}
+.modal.open .modalbox{animation:novaScreenIn .22s ease-out both}
+.toast:not(.hidden){animation:novaScreenIn .2s ease-out both}
+.avatar,.logo{animation:novaFloat 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+ .screen.active,#welcomeScreen.active .welcomePhoto,#welcomeScreen.active .welcomeTitle,
+ #welcomeScreen.active .welcomeSub,#welcomeScreen.active #enterWorld,.avatar,.logo,
+ .btn:not(.alt),.modal.open .modalbox,.toast:not(.hidden){animation:none!important}
+ *,*::before,*::after{transition:none!important}
+}
+
 </style></head><body>
 <section id="authScreen" class="screen active"><div class="auth"><div class="brand"><div class="logo">♡</div><div><b>PROSES NOVA</b><small>TWO PEOPLE. ONE PRIVATE WORLD.</small></div></div><div class="card"><h1>Welcome to your world.</h1><p class="muted">Choose your place, then enter your private passcode.</p><div class="people"><button class="person" data-user="moses"><div class="avatar">M</div><strong>Moses ❤️</strong><small class="muted">Your private space</small></button><button class="person" data-user="prosy"><div class="avatar">P</div><strong>Prosy ❤️</strong><small class="muted">Your private space</small></button></div><label class="field"><span id="passLabel">Choose your profile first</span><input id="appPass" type="password" placeholder="App passcode" autocomplete="current-password"></label><button class="btn" id="enterApp">Enter PROSES NOVA</button><p id="loginError" class="error"></p><button class="btn alt" id="connectFromLogin" type="button" style="margin:4px 0 12px">Connect shared account (one time)</button><div class="loveQuote">“Two people. One private world. Every little moment matters.”</div></div></div></section>
 
@@ -78,7 +105,7 @@ function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden')
 function setView(v,track=true){const allowed=['chat','memories','media','games','settings','admin'];if(!allowed.includes(v))return;if(track&&currentView!==v&&$('appScreen').classList.contains('active'))history.pushState({prosesNova:true,view:v},'');currentView=v;if(v==='admin'&&current!=='moses')return toast('This area is for Moses.');allowed.forEach(x=>{const el=$(x+'View');if(el)el.classList.toggle('hidden',x!==v)});$('chatView').classList.toggle('hidden',v!=='chat');$('viewTitle').textContent=({chat:'Messages',memories:'Our memories',media:'Media & downloads',games:'Together',settings:'Settings & your profile',admin:'Admin Control Centre'})[v];$('viewSub').textContent=({chat:'Your private conversation',memories:'Little things worth keeping',media:'Your shared moments',games:'A little time together',settings:'Make your space yours',admin:'Moses-only controls'})[v];setActiveNav(v);$('chatMenu').classList.remove('open');$('closeCurrentView').classList.toggle('hidden',v==='chat');if(v==='media')renderMedia();if(v==='memories')renderMemories();if(v==='admin')$('adminView').scrollTop=0;if(v==='chat')markIncomingReceipts()}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.view;if(v==='admin'){if(current!=='moses')return toast('This area is for Moses.');const pass=prompt('Enter the second admin passcode');if(pass!==local.get('admin_code','mosessoft'))return toast('Admin passcode not correct.')}setView(v)}));$('closeCurrentView').onclick=()=>setView('chat');
 document.querySelectorAll('[data-user]').forEach(b=>b.onclick=()=>{selected=b.dataset.user;document.querySelectorAll('[data-user]').forEach(x=>x.classList.toggle('selected',x===b));$('passLabel').textContent=selected==='moses'?'Moses · enter your passcode':'Prosy · enter your passcode';$('appPass').focus();$('loginError').textContent=''});
-$('enterApp').onclick=async()=>{if(!selected)return $('loginError').textContent='Choose Moses or Prosy first.';if($('appPass').value!==appPass(selected))return $('loginError').textContent='That passcode is not correct.';if(!(auth.currentUser||await authReady)){$('loginError').textContent='Connect the shared Firebase account once using the button below.';return}current=selected;await startApp()};$('connectFromLogin').onclick=()=>{$('connectModal').classList.add('open');$('connectMsg').textContent='';$('sharedEmail').focus()};$('appPass').addEventListener('keydown',e=>{if(e.key==='Enter')$('enterApp').click()});
+$('enterApp').onclick=async()=>{if(!selected)return $('loginError').textContent='Choose Moses or Prosy first.';if($('appPass').value!==appPass(selected))return $('loginError').textContent='That passcode is not correct.';if(!(auth.currentUser||await authReady)){$('loginError').textContent='Connect the shared Firebase account once using the button below.';return}current=selected;showScreen('welcomeScreen')};$('connectFromLogin').onclick=()=>{$('connectModal').classList.add('open');$('connectMsg').textContent='';$('sharedEmail').focus()};$('appPass').addEventListener('keydown',e=>{if(e.key==='Enter')$('enterApp').click()});
 $('enterWorld').onclick=()=>startApp();
 // Android/browser Back: close overlays first, then return to the previous in-app section.
 window.addEventListener('popstate',()=>{
